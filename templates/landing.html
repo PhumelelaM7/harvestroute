@@ -1,0 +1,194 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HarvestRoute: find the right farm or plant machine and finance it</title>
+  <meta name="description" content="Practical buying guides for South African farmers and contractors: tractors, TLBs, agro-processing equipment, UK-to-Durban imports and equipment finance introductions." />
+  <meta name="theme-color" content="#0a0f24" />
+  <link rel="stylesheet" href="{% static 'core/landing.css' %}" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="HarvestRoute home">
+        <span class="brand-icon" aria-hidden="true">HR</span>
+        <span class="brand-name">HarvestRoute</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/guides/?article=C2">Import from UK</a></li>
+          <li><a href="/guides/?tab=buyers-pack">Buyer's Pack</a></li>
+          <li><a class="nav-cta" href="/guides/?tab=finance">Request finance</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Farm &amp; plant machinery · South Africa</p>
+        <h1 id="hero-title">Find the right machine.<br /><span class="grad-text">Finance it with confidence.</span></h1>
+        <p class="subline">Straight-talking buying guides for tractors, TLBs and agro-processing equipment, UK-to-Durban import steps, and a quick route to independent equipment finance brokers.</p>
+
+        <form class="prompt-box" action="/guides/" method="get" role="search">
+          <label class="visually-hidden" for="hero-q">What machine are you looking for?</label>
+          <input id="hero-q" name="q" type="search" maxlength="120" autocomplete="off"
+                 placeholder="What machine are you looking for? e.g. 45hp compact tractor under R400k" />
+          <button type="submit" class="btn-generate">
+            Find guides <span aria-hidden="true">→</span>
+          </button>
+        </form>
+
+        <ul class="chips" aria-label="Popular searches">
+          <li><a class="chip" href="/guides/?q=compact%20tractor">Compact tractor</a></li>
+          <li><a class="chip" href="/guides/?q=TLB">TLB</a></li>
+          <li><a class="chip" href="/guides/?q=agro-processing">Agro-processing</a></li>
+          <li><a class="chip" href="/guides/?q=import">Import from UK</a></li>
+          <li><a class="chip" href="/guides/?q=finance">Equipment finance</a></li>
+        </ul>
+
+        <p class="proof">Practical guides for South African farmers and contractors · Tony in Cape Town, Xola sourcing in the UK</p>
+      </div>
+    </section>
+
+    <!-- REPAYMENT ESTIMATE + FEATURES -->
+    <section class="section" aria-labelledby="tools-title">
+      <div class="wrap">
+        <h2 id="tools-title" class="section-title">Everything you need before you buy</h2>
+        <p class="section-sub">Read the guide, check the numbers, then talk to a finance broker.</p>
+
+        <div class="tools-grid">
+          <div class="card calc-card" id="landing-calc">
+            <h3>Estimate your monthly repayment</h3>
+            <div class="calc-fields">
+              <div class="field">
+                <label for="lcalc-price">Machine price (R)</label>
+                <input type="number" id="lcalc-price" value="400000" min="0" step="1000" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label for="lcalc-deposit">Deposit (%)</label>
+                <input type="number" id="lcalc-deposit" value="10" min="0" max="90" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label for="lcalc-rate">Interest rate (% per year)</label>
+                <input type="number" id="lcalc-rate" value="12" min="0" step="0.25" inputmode="decimal" />
+              </div>
+              <div class="field">
+                <label for="lcalc-term">Term</label>
+                <select id="lcalc-term">
+                  <option value="24">24 months</option>
+                  <option value="36">36 months</option>
+                  <option value="48">48 months</option>
+                  <option value="60" selected>60 months</option>
+                  <option value="72">72 months</option>
+                </select>
+              </div>
+            </div>
+            <p id="lcalc-result" class="calc-result" aria-live="polite"></p>
+            <p class="fine">Example estimate only. Your actual rate depends on the lender and your credit profile.</p>
+            <a class="btn-generate btn-small" href="/guides/?tab=finance">Request finance <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="feature-grid">
+            <a class="card feature" href="/guides/">
+              <span class="feature-icon" aria-hidden="true">📘</span>
+              <h3>Buying guides</h3>
+              <p>What to check on a used tractor, Japanese vs European imports, and kitting out a first agro-processing line.</p>
+              <span class="feature-link">Browse guides <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="card feature" href="/guides/?tab=finance">
+              <span class="feature-icon" aria-hidden="true">⚡</span>
+              <h3>Equipment finance in 60 seconds</h3>
+              <p>Tell us the machine and your budget. With your consent, we pass your enquiry to an independent SA finance broker.</p>
+              <span class="feature-link">Start an enquiry <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="card feature" href="/guides/?article=C2">
+              <span class="feature-icon" aria-hidden="true">🚢</span>
+              <h3>UK-to-Durban import guide</h3>
+              <p>Step-by-step: ITAC permit, the 14-day cleaning certificate, SARS clearance and import VAT, with a checklist and VAT calculator.</p>
+              <span class="feature-link">Read the guide <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="card feature" href="/guides/?tab=buyers-pack">
+              <span class="feature-icon" aria-hidden="true">🎁</span>
+              <h3>Free Buyer's Pack</h3>
+              <p>A printable credit pack checklist, yard inspection sheet and landed-cost guide to take with you.</p>
+              <span class="feature-link">Get the pack <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title" class="section-title">How it works</h2>
+        <ol class="steps">
+          <li class="card step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Read the guide</h3>
+            <p>Pick your machine and learn what to check, what it should cost and which paperwork you need.</p>
+          </li>
+          <li class="card step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Check the numbers</h3>
+            <p>Estimate your monthly repayment, and for UK imports, the import VAT you'll pay at Durban.</p>
+          </li>
+          <li class="card step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Send a quick enquiry</h3>
+            <p>Fill in the 60-second form. With your consent, an independent finance broker contacts you.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CTA BAND -->
+    <section class="section" aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="cta-band">
+          <div>
+            <h2 id="cta-title">Ready to find your next machine?</h2>
+            <p>Start with the guides, or go straight to a finance enquiry.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn-generate" href="/guides/?tab=finance">Request finance <span aria-hidden="true">→</span></a>
+            <a class="btn-ghost" href="/guides/">Browse the guides</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-about">
+        <a class="brand" href="/" aria-label="HarvestRoute home">
+          <span class="brand-icon" aria-hidden="true">HR</span>
+          <span class="brand-name">HarvestRoute</span>
+        </a>
+        <p><strong>Guides are general information, not financial, legal or tax advice.</strong></p>
+        <p>HarvestRoute is an independent machinery information publisher and lead introducer, not a registered credit provider or financial services provider. Finance enquiries are only shared with a third-party broker or lender with your consent under POPIA (Protection of Personal Information Act), and you can opt out of marketing at any time.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/guides/">Guides</a>
+        <a href="/guides/?tab=finance">Request finance</a>
+        <a href="/guides/?article=C2">UK-to-Durban import guide</a>
+        <a href="/guides/?tab=buyers-pack">Free Buyer's Pack</a>
+      </nav>
+    </div>
+    <div class="wrap footer-base">Times shown in SAST (Africa/Johannesburg, UTC+2)</div>
+  </footer>
+
+  <script src="{% static 'core/calculator.js' %}"></script>
+  <script src="{% static 'core/landing.js' %}"></script>
+</body>
+</html>

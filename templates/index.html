@@ -1,0 +1,1480 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token }}" />
+  <title>HarvestRoute — SA Farm &amp; Plant Machinery Buying Guides &amp; Equipment Finance</title>
+  <style>
+    :root {
+      --forest: #1b4332;
+      --forest-dark: #112d21;
+      --forest-mid: #2d6a4f;
+      --forest-light: #e9f5ee;
+      --amber: #d97706;
+      --amber-dark: #b45309;
+      --amber-light: #fef3c7;
+      --stone: #f8f7f4;
+      --stone-card: #ffffff;
+      --stone-border: #e5e2dc;
+      --text-main: #1f2937;
+      --text-muted: #57534e;
+      --danger: #dc2626;
+      --hot-bg: #fee2e2;
+      --hot-text: #991b1b;
+      --warm-bg: #fef3c7;
+      --warm-text: #92400e;
+      --cold-bg: #e0f2fe;
+      --cold-text: #075985;
+      --shadow-sm: 0 1px 3px rgba(27, 67, 50, 0.08);
+      --shadow-md: 0 8px 24px rgba(27, 67, 50, 0.10);
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--stone);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    a { color: var(--forest-mid); text-decoration: underline; }
+    a:hover { color: var(--amber-dark); }
+
+    /* Top utility bar */
+    .top-bar {
+      background: var(--forest-dark);
+      color: #d8f3dc;
+      font-size: 0.82rem;
+      padding: 0.45rem 1rem;
+    }
+    .top-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .top-badge {
+      background: rgba(217, 119, 6, 0.25);
+      border: 1px solid var(--amber);
+      color: #fde68a;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: var(--forest);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      background: var(--amber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #fff;
+      box-shadow: inset 0 -2px 0 rgba(0,0,0,0.2);
+    }
+    .brand-text h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .brand-text span {
+      font-size: 0.78rem;
+      color: #b7e4c7;
+      display: block;
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .nav-btn {
+      background: rgba(255,255,255,0.08);
+      color: #e9f5ee;
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .nav-btn:hover {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+    }
+    .nav-btn.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #fff;
+    }
+    .nav-btn.cta-tab {
+      border-color: var(--amber);
+    }
+    .lead-counter-pill {
+      background: #fff;
+      color: var(--forest-dark);
+      border-radius: 999px;
+      padding: 0.05rem 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+      color: #fff;
+      padding: 2.2rem 1rem;
+      border-bottom: 4px solid var(--amber);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .hero-kicker {
+      display: inline-block;
+      background: rgba(217, 119, 6, 0.25);
+      border: 1px solid #f59e0b;
+      color: #fef3c7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+    .hero h2 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      font-weight: 800;
+    }
+    .hero p {
+      color: #d8f3dc;
+      font-size: 1rem;
+      margin-bottom: 1.15rem;
+      max-width: 640px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.7rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn-amber {
+      background: var(--amber);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.35);
+    }
+    .btn-amber:hover { background: var(--amber-dark); color: #fff; }
+    .btn-outline-light {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.2); }
+    .btn-forest {
+      background: var(--forest);
+      color: #fff;
+    }
+    .btn-forest:hover { background: var(--forest-dark); color: #fff; }
+
+    .hero-card {
+      background: rgba(17, 45, 33, 0.78);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+    }
+    .hero-card h3 {
+      font-size: 0.95rem;
+      color: #fde68a;
+      margin-bottom: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .hero-stat-list {
+      list-style: none;
+      font-size: 0.87rem;
+      color: #e9f5ee;
+    }
+    .hero-stat-list li {
+      padding: 0.35rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .hero-stat-list li:last-child { border-bottom: none; }
+
+    /* Main Container */
+    main {
+      max-width: 1200px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Filter & Search Bar */
+    .filter-bar {
+      background: var(--stone-card);
+      border: 1px solid var(--stone-border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-bottom: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .pill-btn {
+      background: var(--stone);
+      border: 1px solid var(--stone-border);
+      color: var(--text-main);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn:hover { border-color: var(--forest-mid); }
+    .pill-btn.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      max-width: 340px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 0.52rem 0.85rem;
+      border: 1px solid var(--stone-border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+
+    /* Article Grid */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+    .article-card {
+      background: var(--stone-card);
+      border: 1px solid var(--stone-border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .article-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+      margin-bottom: 0.65rem;
+      font-size: 0.76rem;
+    }
+    .badge-cat {
+      background: var(--forest-light);
+      color: var(--forest);
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+    }
+    .badge-prio {
+      background: var(--amber-light);
+      color: var(--amber-dark);
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+    }
+    .badge-code {
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 700;
+      padding: 0.18rem 0.45rem;
+      border-radius: 6px;
+    }
+    .article-card h3 {
+      font-size: 1.15rem;
+      line-height: 1.35;
+      margin-bottom: 0.6rem;
+      color: var(--forest-dark);
+      cursor: pointer;
+    }
+    .article-card h3:hover { color: var(--amber-dark); }
+    .article-card p.summary {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+    .model-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 1rem;
+    }
+    .model-tag {
+      font-size: 0.73rem;
+      background: var(--stone);
+      border: 1px solid var(--stone-border);
+      padding: 0.12rem 0.48rem;
+      border-radius: 4px;
+      color: #44403c;
+    }
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--stone-border);
+    }
+
+    /* Full Article Reader View */
+    .reader-view {
+      display: none;
+      background: var(--stone-card);
+      border: 1px solid var(--stone-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+    }
+    .reader-view.active { display: block; }
+    .reader-back-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--stone-border);
+    }
+    .reader-header h2 {
+      font-size: 1.85rem;
+      color: var(--forest-dark);
+      line-height: 1.25;
+      margin: 0.6rem 0;
+    }
+    .reader-byline {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+    .takeaways-box {
+      background: var(--forest-light);
+      border-left: 4px solid var(--forest);
+      padding: 1.1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 1.5rem;
+    }
+    .takeaways-box h4 {
+      color: var(--forest-dark);
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+    .takeaways-box ul {
+      padding-left: 1.2rem;
+      font-size: 0.92rem;
+    }
+    .takeaways-box li { margin-bottom: 0.35rem; }
+
+    .article-body {
+      font-size: 1.02rem;
+      line-height: 1.75;
+      color: #1c1917;
+    }
+    .article-body p { margin-bottom: 1rem; }
+    .article-body .lead-para {
+      font-size: 1.12rem;
+      color: var(--forest-dark);
+    }
+    .article-body h3 {
+      font-size: 1.3rem;
+      color: var(--forest-dark);
+      margin: 1.6rem 0 0.65rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 2px solid var(--forest-light);
+    }
+    .article-body ul, .article-body ol {
+      padding-left: 1.4rem;
+      margin-bottom: 1.1rem;
+    }
+    .article-body li { margin-bottom: 0.45rem; }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.4rem;
+    }
+    .article-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .article-table th {
+      background: var(--forest);
+      color: #fff;
+      text-align: left;
+      padding: 0.65rem 0.8rem;
+    }
+    .article-table td {
+      padding: 0.65rem 0.8rem;
+      border-bottom: 1px solid var(--stone-border);
+      vertical-align: top;
+    }
+    .article-table tr:nth-child(even) td {
+      background: var(--stone);
+    }
+    .callout-box {
+      padding: 1.1rem 1.25rem;
+      border-radius: 8px;
+      margin: 1.25rem 0;
+      font-size: 0.92rem;
+    }
+    .callout-legal {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+    }
+    .callout-warning {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+    }
+    .callout-box h4 {
+      margin-bottom: 0.45rem;
+      color: var(--forest-dark);
+    }
+    .source-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    .reader-cta-banner {
+      margin-top: 2rem;
+      background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+      color: #fff;
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Forms & Panels */
+    .panel-card {
+      background: var(--stone-card);
+      border: 1px solid var(--stone-border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.5rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+    .form-group label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    .popia-box {
+      background: var(--stone);
+      border: 1px solid var(--stone-border);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin-bottom: 0.65rem;
+      font-size: 0.88rem;
+    }
+    .checkbox-row input[type="checkbox"] {
+      margin-top: 0.25rem;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--forest);
+    }
+
+    /* Step 2 Box */
+    .step2-box {
+      display: none;
+      border: 2px solid var(--amber);
+      background: #fffbeb;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-top: 1.25rem;
+    }
+    .step2-box.active { display: block; }
+
+    /* Grade Badges */
+    .grade-badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .grade-Hot { background: var(--hot-bg); color: var(--hot-text); }
+    .grade-Warm { background: var(--warm-bg); color: var(--warm-text); }
+    .grade-Cold { background: var(--cold-bg); color: var(--cold-text); }
+
+    /* Dealer Widget Demo Grid */
+    .dealer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .dealer-card {
+      background: #fff;
+      border: 1px solid var(--stone-border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .dealer-price-box {
+      background: var(--forest-light);
+      border: 1px solid #b7e4c7;
+      border-radius: 8px;
+      padding: 0.75rem;
+      margin: 0.85rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--forest-dark);
+      color: #b7e4c7;
+      padding: 2rem 1rem;
+      font-size: 0.84rem;
+      margin-top: 3rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    /* Form validation & lead capture */
+    .field-error {
+      display: block;
+      color: var(--danger);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 0.15rem;
+    }
+    .input-invalid { border-color: var(--danger) !important; box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.15); }
+    .form-message { margin-top: 0.85rem; font-size: 0.9rem; font-weight: 600; }
+    .form-message:empty { display: none; }
+    .form-message.is-error { color: var(--hot-text); background: var(--hot-bg); padding: 0.6rem 0.8rem; border-radius: 6px; }
+    .form-message.is-success { color: var(--forest-dark); background: var(--forest-light); padding: 0.6rem 0.8rem; border-radius: 6px; }
+    .hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    button[disabled] { opacity: 0.7; cursor: wait; }
+
+    /* Import guide tools (C2) */
+    .callout-formula { background: var(--forest-light); border: 1px solid #b7e4c7; }
+    .import-tool {
+      background: var(--amber-light);
+      border: 1px solid var(--amber);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0 1.4rem;
+    }
+    .import-tool h4 { color: var(--forest-dark); margin-bottom: 0.4rem; }
+    .import-tool label { font-size: 0.88rem; font-weight: 700; color: var(--forest-dark); display: flex; flex-direction: column; gap: 0.3rem; }
+    .import-tool input[type="number"], .import-tool input[type="date"] {
+      padding: 0.5rem 0.7rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.94rem; font-family: inherit; background: #fff;
+    }
+    .import-tool-result { margin-top: 0.6rem; font-weight: 600; color: var(--forest-dark); }
+    .import-tool-result.is-success { color: var(--forest-mid); }
+    .import-tool-result.is-error { color: var(--hot-text); }
+    .checklist-progress { height: 10px; background: #fff; border: 1px solid var(--stone-border); border-radius: 999px; overflow: hidden; }
+    .checklist-progress-bar { height: 100%; width: 0; background: var(--forest-mid); transition: width 0.25s ease; }
+    .checklist-stage { margin: 0.9rem 0 0.35rem; color: var(--forest-dark); font-size: 0.92rem; }
+    .checklist-row.is-done label { text-decoration: line-through; color: var(--text-muted); }
+
+    @media (max-width: 820px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero h2 { font-size: 1.55rem; }
+      .reader-view { padding: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div>
+        <span class="top-badge">Phase 1 Live Prototype</span>
+        <span style="margin-left:0.5rem;">South African Agricultural &amp; Plant Machinery Information + Equipment Finance Introducer</span>
+      </div>
+      <div>
+        Tony (Cape Town) &amp; Xola (UK Sourcing &amp; Finance) • POPIA s18 Compliant
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="switchTab('articles')">
+        <div class="brand-icon">HR</div>
+        <div class="brand-text">
+          <h1>HarvestRoute</h1>
+          <span>SA Tractor, TLB &amp; Agro-Processing Finance &amp; Guides</span>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="Main Navigation">
+        <button class="nav-btn active" id="tab-btn-articles" onclick="switchTab('articles')">Articles &amp; Guides</button>
+        <button class="nav-btn cta-tab" id="tab-btn-finance" onclick="switchTab('finance')">Request Finance</button>
+        <button class="nav-btn" id="tab-btn-buyers-pack" onclick="switchTab('buyers-pack')">Free Buyer's Pack</button>
+        <button class="nav-btn" id="tab-btn-dealer-widget" onclick="switchTab('dealer-widget')">Dealer Widget Demo</button>
+        <button class="nav-btn" id="tab-btn-leads" onclick="switchTab('leads')">
+          Saved Leads (Demo) <span class="lead-counter-pill" id="lead-count-badge">2</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="hero-banner">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-kicker">Straight-Talking SA Machinery &amp; Finance Guides</span>
+        <h2>Find the Right Machine. Structure the Right Equipment Finance.</h2>
+        <p>Practical South African guides on Instalment Sale vs Lease, UK-to-Durban tractor imports (ITAC IE 461 &amp; SARS rules), pre-purchase inspections, and 60-second introductions to specialist asset-finance brokers.</p>
+        <div class="hero-actions">
+          <button class="btn btn-amber" onclick="openFinanceWithPrefill('Tractor', 'Used in SA', 'R250k to R750k', '', 'hero_cta')">
+            Request Equipment Finance →
+          </button>
+          <button class="btn btn-outline-light" onclick="switchTab('buyers-pack')">
+            Download Free SA Buyer's Pack
+          </button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Why SA Buyers Use HarvestRoute</h3>
+        <ul class="hero-stat-list">
+          <li><span>1. Compare ISA, Lease &amp; Seasonal Terms</span> <strong>Plain English</strong></li>
+          <li><span>2. No Bank Statements in Step 1</span> <strong>60-Sec Intake</strong></li>
+          <li><span>3. UK Import &amp; Local Dealer Network</span> <strong>Verified Specs</strong></li>
+          <li><span>4. Independent Broker Matching</span> <strong>Free for Buyers</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- TAB 1: ARTICLES & GUIDES -->
+    <section class="tab-panel active" id="panel-articles">
+      <div id="articles-list-container">
+        <div class="filter-bar">
+          <div class="category-pills" id="category-pills">
+            <button class="pill-btn active" data-cat="All" onclick="setCategory('All')">All (6)</button>
+            <button class="pill-btn" data-cat="Equipment Finance" onclick="setCategory('Equipment Finance')">Equipment Finance</button>
+            <button class="pill-btn" data-cat="UK-to-SA Import" onclick="setCategory('UK-to-SA Import')">UK-to-SA Import</button>
+            <button class="pill-btn" data-cat="Buying Guides" onclick="setCategory('Buying Guides')">Buying Guides</button>
+            <button class="pill-btn" data-cat="Agro-Processing" onclick="setCategory('Agro-Processing')">Agro-Processing</button>
+          </div>
+          <div class="search-box">
+            <input type="search" id="article-search" aria-label="Search articles and guides" placeholder="Search tractors, ITAC, NCA, JCB 3CX..." oninput="renderArticles()" />
+          </div>
+        </div>
+
+        <div class="articles-grid" id="articles-grid"></div>
+      </div>
+
+      <!-- Full Article Reader View -->
+      <article class="reader-view" id="article-reader">
+        <div class="reader-back-bar">
+          <button class="btn btn-forest" onclick="closeArticle()">← Back to All Guides</button>
+          <div id="reader-badges"></div>
+        </div>
+        <div class="reader-header">
+          <h2 id="reader-title"></h2>
+          <div class="reader-byline" id="reader-byline"></div>
+        </div>
+        <div class="takeaways-box">
+          <h4>Key Takeaways for South African Buyers</h4>
+          <ul id="reader-takeaways"></ul>
+        </div>
+        <div class="article-body" id="reader-body"></div>
+
+        <div class="reader-cta-banner">
+          <div>
+            <h3 style="font-size:1.25rem;margin-bottom:0.25rem;">Need Equipment Finance for This Machine Category?</h3>
+            <p style="color:#d8f3dc;font-size:0.92rem;">Check indicative commercial finance options in 60 seconds. No ID number or bank statements required in Step 1.</p>
+          </div>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+            <button class="btn btn-amber" id="reader-finance-cta">Request Finance for This Machine →</button>
+            <button class="btn btn-outline-light" onclick="switchTab('buyers-pack')">Get Free PDF Buyer's Pack</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 2: REQUEST FINANCE -->
+    <section class="tab-panel" id="panel-finance">
+      <div class="panel-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;">
+          <div>
+            <span class="badge-prio">Replaces "Request Machine Sourcing"</span>
+            <h2 style="font-size:1.65rem;color:var(--forest-dark);margin-top:0.35rem;">Request Equipment Finance (South Africa)</h2>
+            <p style="color:var(--text-muted);font-size:0.95rem;">Tell us what machine you are buying and your approximate budget. We match your enquiry with an independent SA equipment finance broker or commercial asset-finance desk.</p>
+          </div>
+          <div style="background:var(--forest-light);padding:0.75rem 1rem;border-radius:8px;font-size:0.84rem;color:var(--forest-dark);max-width:320px;">
+            <strong>No sensitive documents in Step 1:</strong> We never ask for your ID number or bank statements on this website.
+          </div>
+        </div>
+
+        <div id="calc-box" style="background:var(--amber-light);border:1px solid var(--amber);border-radius:8px;padding:1rem 1.25rem;margin:1rem 0;">
+          <h3 style="color:var(--forest-dark);margin-bottom:0.5rem;">Estimate your monthly repayment</h3>
+          <div class="form-grid">
+            <label>Machine price (R)
+              <input type="number" id="calc-price" value="450000" min="0" step="1000" />
+            </label>
+            <label>Deposit (%)
+              <input type="number" id="calc-deposit" value="10" min="0" max="90" />
+            </label>
+            <label>Interest rate (% per year)
+              <input type="number" id="calc-rate" value="12" min="0" step="0.25" />
+            </label>
+            <label>Term
+              <select id="calc-term">
+                <option value="24">24 months</option>
+                <option value="36">36 months</option>
+                <option value="48">48 months</option>
+                <option value="60" selected>60 months</option>
+                <option value="72">72 months</option>
+              </select>
+            </label>
+          </div>
+          <p id="calc-result" style="margin-top:0.75rem;font-size:1.05rem;"></p>
+          <p style="font-size:0.8rem;color:var(--text-muted);">Example estimate only. Your actual rate depends on the lender and your credit profile.</p>
+        </div>
+
+        <form id="finance-step1-form" onsubmit="submitStep1(event)">
+          <input type="hidden" id="fin-source" value="direct_nav_tab" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fin-name">Full Name &amp; Farm / Company Name *</label>
+              <input type="text" id="fin-name" required placeholder="e.g. Johan Botha (Botha Boerdery Pty Ltd)" />
+            </div>
+            <div class="form-group">
+              <label for="fin-mobile">SA Mobile Number *</label>
+              <input type="tel" id="fin-mobile" required placeholder="e.g. +27 82 555 0199" />
+            </div>
+            <div class="form-group">
+              <label for="fin-email">Email Address *</label>
+              <input type="email" id="fin-email" required placeholder="johan@bothaboerdery.co.za" />
+            </div>
+            <div class="form-group">
+              <label for="fin-province">Province *</label>
+              <select id="fin-province" required>
+                <option value="Free State">Free State</option>
+                <option value="Western Cape">Western Cape</option>
+                <option value="Gauteng">Gauteng</option>
+                <option value="KwaZulu-Natal">KwaZulu-Natal</option>
+                <option value="Mpumalanga">Mpumalanga</option>
+                <option value="Limpopo">Limpopo</option>
+                <option value="North West">North West</option>
+                <option value="Eastern Cape">Eastern Cape</option>
+                <option value="Northern Cape">Northern Cape</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fin-equipment">Equipment Category *</label>
+              <select id="fin-equipment" required>
+                <option value="Tractor">Tractor</option>
+                <option value="TLB / Earthmoving">TLB / Earthmoving</option>
+                <option value="Combine / Harvester">Combine / Harvester</option>
+                <option value="Implements &amp; Sprayers">Implements &amp; Sprayers</option>
+                <option value="Agro-Processing">Agro-Processing Line / Mill</option>
+                <option value="Truck / Trailer">Commercial Truck / Agri Trailer</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fin-origin">Machine Origin *</label>
+              <select id="fin-origin" required>
+                <option value="Used in SA">Used in SA (Dealer or Private)</option>
+                <option value="New in SA">New in SA (Franchise Dealer)</option>
+                <option value="Imported from UK">Imported from UK</option>
+                <option value="Not sure yet">Not sure yet — comparing options</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fin-price">Estimated Price Band (excl. VAT) *</label>
+              <select id="fin-price" required>
+                <option value="R250k to R750k">R250k to R750k</option>
+                <option value="R750k to R2m">R750k to R2m</option>
+                <option value="Over R2m">Over R2m</option>
+                <option value="Under R250k">Under R250k</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fin-timeline">Purchase Timeline *</label>
+              <select id="fin-timeline" required>
+                <option value="Within 1 month">Urgent — Within 1 month</option>
+                <option value="1 to 3 months">1 to 3 months</option>
+                <option value="3 to 6 months">3 to 6 months</option>
+                <option value="Just researching">Just researching</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fin-entity">Buying Entity Type *</label>
+              <select id="fin-entity" required>
+                <option value="Company or CC">Registered Company (Pty Ltd) or CC</option>
+                <option value="Trust">Farming / Business Trust</option>
+                <option value="Sole Proprietor / Individual">Sole Proprietor / Individual</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fin-details">Specific Make / Model or Dealer Quote (Optional)</label>
+              <input type="text" id="fin-details" placeholder="e.g. 2018 Massey Ferguson 5710 or JCB 3CX Eco" />
+            </div>
+          </div>
+
+          <div class="popia-box">
+            <div class="checkbox-row">
+              <input type="checkbox" id="fin-whatsapp" checked />
+              <label for="fin-whatsapp"><strong>WhatsApp updates OK:</strong> The broker may contact me via WhatsApp or phone call regarding this enquiry.</label>
+            </div>
+            <!-- TWO SEPARATE UNTICKED POPIA CHECKBOXES -->
+            <div class="checkbox-row">
+              <input type="checkbox" id="fin-consent-share" required />
+              <label for="fin-consent-share">
+                <strong>[Required — POPIA Section 18 Consent]</strong> I agree that HarvestRoute may share my contact and enquiry details with a third-party equipment finance broker or lender so they can contact me about financing this machine. *
+              </label>
+            </div>
+            <div class="checkbox-row" style="margin-bottom:0;">
+              <input type="checkbox" id="fin-consent-marketing" />
+              <label for="fin-consent-marketing">
+                <strong>[Optional — Direct Marketing Opt-In]</strong> Send me HarvestRoute's free SA Equipment Finance &amp; Import Checklist and occasional machinery guides by email (unsubscribe anytime).
+              </label>
+            </div>
+          </div>
+
+          <div style="margin-top:1.25rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+            <button type="submit" class="btn btn-amber">Submit Step 1 &amp; Check Qualification →</button>
+            <span style="font-size:0.82rem;color:var(--text-muted);">Consent version logged: <code>v1.0-2026-10</code></span>
+          </div>
+        </form>
+
+        <!-- Step 2 Qualification Booster -->
+        <div class="step2-box" id="finance-step2-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;">
+            <h3 style="color:var(--forest-dark);">✅ Step 1 Saved! Complete Step 2 (Optional 30-Sec Fast-Track)</h3>
+            <span id="step1-grade-preview"></span>
+          </div>
+          <p style="font-size:0.92rem;color:var(--text-muted);margin-bottom:1rem;">
+            Brokers prioritise enquiries that include trading history and deposit readiness. Add these 4 quick answers to upgrade your lead priority to <strong>Hot</strong>:
+          </p>
+          <form id="finance-step2-form" onsubmit="submitStep2(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="s2-years">Years Trading / Farming</label>
+                <select id="s2-years">
+                  <option value="5+ years">5+ years</option>
+                  <option value="2 to 5 years">2 to 5 years</option>
+                  <option value="Under 2 years">Under 2 years / New venture</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="s2-turnover">Approximate Annual Turnover</label>
+                <select id="s2-turnover">
+                  <option value="Over R5m">Over R5m per year</option>
+                  <option value="R1m to R5m">R1m to R5m per year</option>
+                  <option value="Under R1m">Under R1m per year</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="s2-deposit">10%–20% Deposit Available?</label>
+                <select id="s2-deposit">
+                  <option value="Yes">Yes — deposit ready</option>
+                  <option value="Not sure">Not sure / Need low-deposit option</option>
+                  <option value="No">No deposit available</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="s2-statements">6 Months Bank Statements &amp; Latest AFS Ready?</label>
+                <select id="s2-statements">
+                  <option value="Yes">Yes — ready in PDF</option>
+                  <option value="Within a week">Can get from accountant within a week</option>
+                  <option value="No">Not yet</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label for="s2-quote">Link to Dealer Listing or Pro-Forma Invoice Details (Optional)</label>
+                <input type="text" id="s2-quote" placeholder="Paste dealer URL or machine stock code..." />
+              </div>
+            </div>
+            <div style="margin-top:1rem;display:flex;gap:0.75rem;align-items:center;">
+              <button type="submit" class="btn btn-forest">Save Step 2 &amp; View Lead in Saved Leads →</button>
+              <button type="button" class="btn" style="background:#e5e7eb;" onclick="switchTab('leads')">Skip Step 2</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FREE BUYER'S PACK -->
+    <section class="tab-panel" id="panel-buyers-pack">
+      <div class="panel-card">
+        <span class="badge-cat">Lead Magnet &amp; Practical Toolkit</span>
+        <h2 style="font-size:1.65rem;color:var(--forest-dark);margin:0.4rem 0;">Free SA Used Tractor &amp; Equipment Finance Buyer's Pack (2026 Edition)</h2>
+        <p style="color:var(--text-muted);max-width:760px;margin-bottom:1.25rem;">
+          Built for South African farmers, civil contractors, and emerging agro-processors. Keep this 3-part printable checklist on your clipboard when inspecting machines or preparing your credit pack.
+        </p>
+
+        <div class="articles-grid" style="margin-bottom:1.5rem;">
+          <div class="article-card">
+            <div>
+              <span class="badge-prio">Part 1</span>
+              <h3 style="margin-top:0.5rem;">SA Equipment Finance Credit Pack Checklist</h3>
+              <p class="summary">Exact documents SA banks and independent asset-finance brokers ask for: 6 months bank statements, signed AFS, interim management accounts, debtors/creditors age analysis, and NATIS RC1 rules.</p>
+            </div>
+            <div style="font-size:0.82rem;color:var(--forest);font-weight:700;">✓ Included in Instant Pack</div>
+          </div>
+          <div class="article-card">
+            <div>
+              <span class="badge-prio">Part 2</span>
+              <h3 style="margin-top:0.5rem;">50-Point Yard Inspection &amp; Cold-Start Sheet</h3>
+              <p class="summary">Step-by-step field test for used tractors and TLBs: crankcase blow-by, PTO dyno brake test, 3-point hitch drop rate, 4WD kingpin play, and serial plate verification.</p>
+            </div>
+            <div style="font-size:0.82rem;color:var(--forest);font-weight:700;">✓ Included in Instant Pack</div>
+          </div>
+          <div class="article-card">
+            <div>
+              <span class="badge-prio">Part 3</span>
+              <h3 style="margin-top:0.5rem;">UK-to-Durban Landed Cost &amp; ITAC IE 461 Guide</h3>
+              <p class="summary">Worked ZAR example from a Yorkshire dealer yard to your farm gate, including ITAC import permit sequence, phytosanitary steam-cleaning, Ro-Ro vs container freight, and SARS VAT formula.</p>
+            </div>
+            <div style="font-size:0.82rem;color:var(--forest);font-weight:700;">✓ Included in Instant Pack</div>
+          </div>
+        </div>
+
+        <form id="buyers-pack-form" onsubmit="submitBuyersPack(event)" style="background:var(--forest-light);padding:1.25rem;border-radius:8px;border:1px solid #b7e4c7;">
+          <h3 style="color:var(--forest-dark);margin-bottom:0.5rem;">Send the Printable Buyer's Pack to My Inbox</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="bp-name">First Name *</label>
+              <input type="text" id="bp-name" required placeholder="e.g. Thabo" />
+            </div>
+            <div class="form-group">
+              <label for="bp-email">Email Address *</label>
+              <input type="email" id="bp-email" required placeholder="thabo@farm.co.za" />
+            </div>
+            <div class="form-group">
+              <label for="bp-interest">Primary Machinery Interest</label>
+              <select id="bp-interest">
+                <option value="Tractors (75–150 hp)">Tractors (75–150 hp)</option>
+                <option value="TLBs &amp; Earthmoving">TLBs &amp; Earthmoving</option>
+                <option value="UK Used Tractor Imports">UK Used Tractor Imports</option>
+                <option value="Agro-Processing Equipment">Agro-Processing Equipment</option>
+              </select>
+            </div>
+          </div>
+          <div class="checkbox-row" style="margin-top:0.85rem;">
+            <input type="checkbox" id="bp-consent" required />
+            <label for="bp-consent">I consent to receive the HarvestRoute Buyer's Pack and occasional SA equipment finance &amp; machinery guides by email (POPIA compliant, unsubscribe anytime). *</label>
+          </div>
+          <button type="submit" class="btn btn-amber" style="margin-top:0.5rem;">Unlock &amp; Download Buyer's Pack</button>
+          <div id="bp-success-msg" style="display:none;margin-top:0.85rem;padding:0.75rem;background:#fff;border-left:4px solid var(--forest);border-radius:4px;font-weight:600;color:var(--forest-dark);"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 4: DEALER WIDGET DEMO -->
+    <section class="tab-panel" id="panel-dealer-widget">
+      <div class="panel-card">
+        <span class="badge-prio">Xola's Phase 1 Partner Concept</span>
+        <h2 style="font-size:1.65rem;color:var(--forest-dark);margin:0.35rem 0;">Dealer Website Embed Demo: "Finance from R8,900/pm*"</h2>
+        <p style="color:var(--text-muted);max-width:820px;">
+          As Xola highlighted in his voice notes, independent tractor and plant dealers (like our demo partner <strong>Buffalo Tractors SA / UK</strong>) lose buyers who don't have full cash upfront. Embedding a lightweight HarvestRoute <strong>"Finance this machine"</strong> button on dealer stock cards pre-populates our Step 1 Finance form with the exact stock item and tracks the dealer referral source.
+        </p>
+
+        <div class="dealer-grid" id="dealer-listings-grid"></div>
+
+        <div style="margin-top:1.5rem;background:var(--stone);border:1px solid var(--stone-border);border-radius:8px;padding:1rem;">
+          <h4 style="color:var(--forest-dark);margin-bottom:0.4rem;">Copy-Paste Dealer Embed Snippet (Zero-Dependency HTML)</h4>
+          <pre style="background:#1e293b;color:#f8fafc;padding:0.85rem;border-radius:6px;overflow-x:auto;font-size:0.82rem;"><code>&lt;a href="https://harvestroute.co.za/request-finance?dealer=buffalo_tractors&amp;stock=BT-UK-104&amp;model=2018+Massey+Ferguson+5710&amp;band=R250k+to+R750k"
+   style="background:#d97706;color:#fff;padding:10px 16px;border-radius:6px;font-weight:700;text-decoration:none;display:inline-block;"&gt;
+  Finance from R8,900/pm* via HarvestRoute →
+&lt;/a&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SAVED LEADS (DEMO) -->
+    <section class="tab-panel" id="panel-leads">
+      <div class="panel-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1rem;">
+          <div>
+            <span class="badge-cat">Broker Handoff &amp; Lead Grading Engine</span>
+            <h2 style="font-size:1.65rem;color:var(--forest-dark);margin-top:0.3rem;">Saved Finance Leads (`localStorage` + Pre-Seeded Demo)</h2>
+            <p style="color:var(--text-muted);font-size:0.92rem;">Every lead logs POPIA consent timestamp, consent version, source attribution, and automatic <strong>Hot / Warm / Cold</strong> grading for broker dispatch.</p>
+          </div>
+          <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+            <button class="btn btn-forest" onclick="exportLeadsCSV()">⬇ Export CSV for Broker</button>
+            <button class="btn" style="background:#e5e7eb;color:#1f2937;" onclick="resetDemoLeads()">Reset to Default Sample Leads</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="article-table" id="leads-table">
+            <thead>
+              <tr>
+                <th>Lead ID &amp; Timestamp</th>
+                <th>Buyer &amp; Province</th>
+                <th>Machine &amp; Origin</th>
+                <th>Price &amp; Timeline</th>
+                <th>Step 2 Qualification</th>
+                <th>POPIA Audit</th>
+                <th>Grade</th>
+              </tr>
+            </thead>
+            <tbody id="leads-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div style="max-width:640px;">
+        <strong style="color:#fff;font-size:1rem;">HarvestRoute South Africa (Phase 1 Prototype)</strong>
+        <p style="margin-top:0.4rem;">
+          <strong>Important Disclaimer:</strong> HarvestRoute is an independent agricultural &amp; plant machinery information publisher and lead introducer, not a registered credit provider or financial services provider (FSP). All articles are general information only, not financial, tax, or legal advice. Finance introductions are subject to POPIA Section 18 consent and assessment by registered finance brokers/lenders.
+        </p>
+      </div>
+      <div>
+        <div><strong>Time Zone:</strong> SAST (Africa/Johannesburg, UTC+2)</div>
+        <div><strong>Last Content Audit:</strong> 20 October 2026</div>
+        <div style="margin-top:0.4rem;"><a href="/" style="color:#fde68a;">← HarvestRoute home</a> • <a href="/admin/" style="color:#fde68a;">Django Admin Portal (/admin/)</a> • <a href="/api/leads/" style="color:#fde68a;">JSON Leads API (staff only)</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const ARTICLES = [{"id": 1, "code": "D1", "priority_badge": "★1 Priority", "priority_rank": 1, "title": "Equipment finance explained for SA farmers: instalment sale, lease and rental, in plain English", "slug": "equipment-finance-explained-sa-farmers-instalment-sale-lease-rental", "category": "Equipment Finance", "reader": "Farmer, Contractor (F, C)", "intent": "Info / Compare", "read_time": "7 min read", "default_machine_type": "Tractor", "default_origin": "Used in SA", "last_checked": "20 October 2026", "summary": "Buying a Massey Ferguson 5710, a John Deere 6110M, or a used JCB 3CX TLB without draining your working capital? Here is how Instalment Sale Agreements (ISA), finance leases, and operating rentals actually work in South Africa—including deposits, seasonal repayments, and National Credit Act rules.", "models_mentioned": ["Massey Ferguson 5710", "John Deere 6110M", "JCB 3CX Eco", "New Holland TD5.90"], "key_takeaways": ["Instalment Sale Agreement (ISA) is the standard structure for SA farm & plant buyers who want ownership at the end of the term and upfront VAT recovery (if VAT-registered).", "Expect a 10%–25% deposit on clean SA-sourced machines; used imports or older plant often need 25%–40% or must already be landed and cleared in SA.", "Ask for seasonal repayment structures (quarterly or bi-annual) if your cash flow follows maize, citrus, wine, or cane harvests rather than monthly plant-hire invoices.", "National Credit Act (NCA) scope depends on whether you buy as an individual or a juristic person (Company, CC, or Trust) and the transaction/turnover thresholds."], "body_html": "\n            <p class=\"lead-para\">If you are looking at a clean 3,000-hour <strong>Massey Ferguson 5710</strong> on a dealer floor in Bothaville or a <strong>JCB 3CX Eco</strong> TLB for a civils contract in Gauteng, paying cash rarely makes sense. Cash is for seed, diesel, fertiliser, and wages. The machine itself should pay for its keep over 36 to 60 months.</p>\n\n            <p>Yet most finance guides written by banks read like legal contracts. Below is the plain-English breakdown of the three main equipment finance structures used in South Africa, what brokers actually look for, and the questions to ask before you sign a quote.</p>\n\n            <h3>1. The Big Three Structures: Instalment Sale vs Lease vs Rental</h3>\n            <div class=\"table-wrap\">\n                <table class=\"article-table\">\n                    <thead>\n                        <tr>\n                            <th>Feature</th>\n                            <th>Instalment Sale Agreement (ISA)</th>\n                            <th>Finance Lease</th>\n                            <th>Operating Rental</th>\n                        </tr>\n                    </thead>\n                    <tbody>\n                        <tr>\n                            <td><strong>Who owns the machine during the term?</strong></td>\n                            <td>The financier holds title as security until the final instalment (and any balloon) is paid.</td>\n                            <td>The financier owns the machine; you lease the right to use it for an agreed period.</td>\n                            <td>The rental company or financier owns it throughout.</td>\n                        </tr>\n                        <tr>\n                            <td><strong>What happens at the end?</strong></td>\n                            <td>Ownership passes to your farm/company automatically upon final payment.</td>\n                            <td>Usually offers an option to extend, return, or purchase at an agreed residual value.</td>\n                            <td>You hand the machine back or upgrade to a newer unit.</td>\n                        </tr>\n                        <tr>\n                            <td><strong>VAT treatment (confirm with your accountant)</strong></td>\n                            <td>VAT is capitalised on the full invoice upfront; VAT-registered farmers/contractors typically claim full input VAT in their next VAT201 period.</td>\n                            <td>Usually treated similarly to an ISA under SA tax rules, depending on lease wording.</td>\n                            <td>VAT is charged monthly on each rental invoice as an operating expense.</td>\n                        </tr>\n                        <tr>\n                            <td><strong>Best suited for</strong></td>\n                            <td>Long-life core fleet: 75–150 hp tractors, TLBs, trailers, hammer/roller mills you will keep for 7–12 years.</td>\n                            <td>High-hour replacement fleet where you rotate machines every 4–5 years.</td>\n                            <td>Short-term seasonal peaks or specialised harvesters with heavy maintenance risk.</td>\n                        </tr>\n                    </tbody>\n                </table>\n            </div>\n\n            <h3>2. New vs Used vs Imported: What Financiers Will (and Won't) Fund</h3>\n            <p>South African commercial equipment financiers love assets with predictable resale value and a clear NATIS / serial trail:</p>\n            <ul>\n                <li><strong>New or late-model Used in SA (under 5–7 years old / under 5,000 hours):</strong> Easiest to place. Mainstream agricultural desks and specialist brokers can often structure 10%–20% deposits over 48 to 60 months on mainline brands (John Deere, Massey Ferguson, New Holland, Kubota, Case IH, JCB, Bell).</li>\n                <li><strong>Older Used Machines (7–10 years old):</strong> Still possible through specialist asset-finance brokers, provided the machine comes from an approved dealer, passes an independent valuation/inspection, and you put down a larger deposit (typically 20%–35%) over a shorter term (24–36 months).</li>\n                <li><strong>Imported Used Machinery from the UK:</strong> Most SA banks will <em>not</em> release funds directly to an overseas seller while a tractor is still sitting on a farm in Yorkshire. Typically, you either need bridging/import facilities, a dealer partner who lands the machine in Durban/Cape Town first, or unencumbered machines already on your SA farm against which you can refinance/release capital.</li>\n            </ul>\n\n            <h3>3. Seasonal vs Monthly Repayments</h3>\n            <p>If you run a plant-hire TLB or haulage tractor on monthly contracts, standard <strong>monthly debit orders</strong> match your income. If you are a dryland grain farmer in the Free State or a citrus grower in Limpopo, monthly instalments in November and December can strangle your planting budget. Always ask your broker whether the lender offers <strong>quarterly, bi-annual, or harvest-linked structures</strong>.</p>\n\n            <div class=\"callout-box callout-legal\">\n                <h4>⚖️ Company, Trust or Individual: Does the National Credit Act (NCA) Apply?</h4>\n                <p>Under <strong>Section 4 of the National Credit Act (Act 34 of 2005)</strong> and the National Credit Regulator (NCR) threshold rules:</p>\n                <ul>\n                    <li>The NCA <strong>does not apply</strong> where the consumer/borrower is a <strong>juristic person</strong> (a Pty Ltd company, Close Corporation, or Trust with three or more trustees / a corporate trustee) whose asset value or annual turnover is <strong>R1 million or more</strong> at the time the agreement is made.</li>\n                    <li>The NCA also <strong>does not apply</strong> to a <strong>\"large agreement\"</strong> (credit transaction of <strong>R250,000 or more</strong>) where the consumer is a juristic person whose asset value and annual turnover are below R1 million.</li>\n                    <li>The NCA <strong>does apply</strong> when you borrow in your personal capacity as an <strong>individual or sole proprietor</strong>.</li>\n                </ul>\n                <p class=\"source-note\"><em>General information only, not legal or tax advice. Last checked: 20 October 2026. Official sources: <a href=\"https://www.acts.co.za/national-credit/4__application_of_act\" target=\"_blank\" rel=\"noopener\">National Credit Act s4 (acts.co.za)</a> &amp; <a href=\"https://www.thedtic.gov.za/wp-content/uploads/NCR-PC-Trade-SC-Finance.pdf\" target=\"_blank\" rel=\"noopener\">NCR Parliamentary Threshold Briefing</a>. Always confirm your specific transaction structure with a registered finance broker or legal adviser.</em></p>\n            </div>\n        "}, {"id": 2, "code": "D2", "priority_badge": "★2 Priority", "priority_rank": 2, "title": "What documents do financiers ask for? Your equipment finance checklist", "slug": "what-documents-financiers-ask-for-equipment-finance-checklist", "category": "Equipment Finance", "reader": "Farmer, Contractor (F, C)", "intent": "Action", "read_time": "6 min read", "default_machine_type": "TLB / Earthmoving", "default_origin": "Used in SA", "last_checked": "20 October 2026", "summary": "The #1 reason good tractor and TLB deals fall through—or get bought by someone else while you wait—is an incomplete credit pack. Tick through this practical SA financier checklist before you submit an application.", "models_mentioned": ["Bell 315SL", "CAT 428", "John Deere 5075E", "Massey Ferguson 4708"], "key_takeaways": ["Have your last 6 months business bank statements (PDF directly from online banking) and latest signed Annual Financial Statements ready before shopping.", "If your latest AFS is more than 6 months old, brokers will almost always ask for up-to-date interim Management Accounts.", "Ensure the dealer's pro-forma invoice states the exact year, recorded hours, VIN/chassis number, engine number, and whether the unit is NATIS-registered.", "At HarvestRoute, we never ask for ID numbers or bank statements in our 60-second Step 1 form—you share those directly with the matched broker."], "body_html": "\n            <p class=\"lead-para\">When a clean 2020 <strong>Bell 315SL</strong> or <strong>John Deere 5075E</strong> comes onto the market at a fair price, it rarely sits on the dealer's yard for three weeks while you chase your accountant for last year's financials. Credit committees move fast when a file is complete on Day 1—and put half-baked applications at the bottom of the pile.</p>\n\n            <p>Here is the exact checklist South African commercial equipment brokers and bank agricultural desks ask for. Tick the items below to check your readiness:</p>\n\n            <h3>Interactive Pre-Application Document Checklist</h3>\n            <div class=\"checklist-interactive\">\n                <div class=\"checklist-group\">\n                    <h4>A. Entity, FICA &amp; Compliance</h4>\n                    <label class=\"check-item\"><input type=\"checkbox\" checked> <span><strong>CIPC Registration Documents (CoR14.3)</strong> (for a Pty Ltd or CC) or <strong>Trust Deed &amp; Master's Letters of Authority</strong> (for a Trust).</span></label>\n                    <label class=\"check-item\"><input type=\"checkbox\" checked> <span><strong>Clear ID copies</strong> of all Directors, Members, or Trustees.</span></label>\n                    <label class=\"check-item\"><input type=\"checkbox\"> <span><strong>Proof of Physical Address</strong> (utility bill, lease agreement, or municipal rates account under 3 months old) for both the business/farm and the directors.</span></label>\n                    <label class=\"check-item\"><input type=\"checkbox\"> <span><strong>SARS Tax Compliance Status (TCS) PIN</strong> showing your tax and VAT affairs are in good standing.</span></label>\n                </div>\n\n                <div class=\"checklist-group\">\n                    <h4>B. Financial Track Record</h4>\n                    <label class=\"check-item\"><input type=\"checkbox\"> <span><strong>Last 2 Years Signed Annual Financial Statements (AFS)</strong> — signed by both the accounting officer/auditor and the directors/trustees.</span></label>\n                    <label class=\"check-item\"><input type=\"checkbox\"> <span><strong>Up-to-date Management Accounts</strong> (Income Statement &amp; Balance Sheet) if your latest financial year-end was more than 6 months ago.</span></label>\n                    <label class=\"check-item\"><input type=\"checkbox\"> <span><strong>Last 6 Months Business Bank Statements</strong> (official PDF statements downloaded from your bank, not CSV exports).</span></label>\n                    <label class=\"check-item\"><input type=\"checkbox\"> <span><strong>Personal Statement of Assets &amp; Liabilities (SAL)</strong> for each surety/director, plus a schedule of existing asset finance commitments.</span></label>\n                </div>\n\n                <div class=\"checklist-group\">\n                    <h4>C. Machine &amp; Commercial Motivation</h4>\n                    <label class=\"check-item\"><input type=\"checkbox\"> <span><strong>Official Dealer Pro-Forma Invoice / Quote</strong> listing Make, Model, Year of Manufacture, Recorded Hours, Chassis/VIN Number, Engine Number, and VAT breakdown.</span></label>\n                    <label class=\"check-item\"><input type=\"checkbox\"> <span><strong>4-Corner Machine Photos + Hour Meter &amp; Serial Plate Photos</strong> (essential for used tractors, TLBs, and harvesters).</span></label>\n                    <label class=\"check-item\"><input type=\"checkbox\"> <span><strong>NATIS Registration Certificate (RC1)</strong> if the machine is road-registered in South Africa.</span></label>\n                    <label class=\"check-item\"><input type=\"checkbox\"> <span><strong>Short Commercial Motivation / Offtake Proof:</strong> For contractors, attach your signed plant-hire contract, letter of intent, or site order. For farmers, note hectares planted, crop yields, or co-op/packhouse statements.</span></label>\n                </div>\n            </div>\n\n            <div class=\"callout-box callout-info\">\n                <h4>🔒 Why HarvestRoute Doesn't Ask for Bank Statements or IDs on Our Form</h4>\n                <p>In line with <strong>POPIA data-minimisation rules</strong> (and Meta's financial advertising policies), our <strong>Request Finance</strong> form only asks what you want to buy, your rough budget, and your timeline. Once we confirm your requirement on a quick 5-minute call, we introduce you directly to the right finance broker who collects your FICA and financial pack securely.</p>\n                <p class=\"source-note\"><em>Last checked: 20 October 2026. Reference: <a href=\"https://inforegulator.org.za/\" target=\"_blank\" rel=\"noopener\">Information Regulator South Africa (POPIA Guidance)</a>.</em></p>\n            </div>\n        "}, {"id": 3, "code": "C1", "priority_badge": "★3 Priority", "priority_rank": 3, "title": "Importing a used tractor from the UK to South Africa, step by step (SARS importer code & ITAC IE 461 permit)", "slug": "importing-used-tractor-uk-to-south-africa-step-by-step-sars-itac", "category": "UK-to-SA Import", "reader": "Farmer, Dealer (F, D)", "intent": "Info / Action", "read_time": "9 min read", "default_machine_type": "Tractor", "default_origin": "Imported from UK", "last_checked": "20 October 2026", "summary": "Why do savvy South African buyers source used John Deere 6M/6R, Massey Ferguson 6700, and New Holland T6 tractors from the UK? Here is the complete legal and shipping roadmap: SARS importer registration, the mandatory ITAC IE 461 used-goods permit, RoRo shipping, AdBlue/Stage V checks, and the exact SARS 15% Import VAT (ATV) formula.", "models_mentioned": ["Massey Ferguson 6713", "John Deere 6125R", "New Holland T6.155", "JCB 531-70 Loadall"], "key_takeaways": ["Every used or second-hand machine imported into South Africa requires an ITAC Import Permit (commercial form IE 461) BEFORE shipping—and ITAC can refuse if local manufacturers make similar new units.", "SARS Import VAT is 15% of the Added Tax Value (ATV), where ATV = Customs Value + 10% of Customs Value + any non-rebated duty.", "Never assume a blanket 'tractors are duty-free' rule: check the exact HS tariff subheading (e.g. HS 8701) with a licensed clearing agent.", "Check emissions spec before buying in the UK: Stage IV / Stage V machines require clean 10 ppm low-sulphur diesel and properly stored 32.5% urea AdBlue."], "body_html": "\n            <p class=\"lead-para\">Walk onto a reputable machinery dealer's yard in Yorkshire, Lincolnshire, or Shropshire and you will see 4,000-hour <strong>John Deere 6125R</strong>, <strong>Massey Ferguson 6713</strong>, and <strong>New Holland T6.155</strong> tractors that spent half their lives pulling trailers on tarmac or working soft loam with full main-dealer service histories. Compare their cab condition, hydraulic spec, and pound-to-rand price against tired local listings, and it is obvious why UK-to-SA imports attract serious buyers.</p>\n\n            <p><strong>But importing a used machine without knowing South Africa's customs and permit rules can trap your tractor on the quay in Durban racking up demurrage.</strong> With Xola on the ground in the UK and Tony in Cape Town, here is the verified step-by-step sequence.</p>\n\n            <h3>Step 1: Register as an Importer with SARS First</h3>\n            <p>Before you can apply for an import permit for second-hand machinery, the importing entity (your farming company, trust, or SA dealership) must be registered with the <strong>South African Revenue Service (SARS)</strong> as an importer and have a valid customs code via SARS eFiling (Registration, Licensing and Accreditation — RLA).</p>\n\n            <h3>Step 2: Apply for Your ITAC Import Permit (Form IE 461) <em>Before</em> You Ship</h3>\n            <p>Under the <strong>International Trade Administration Commission of South Africa (ITAC)</strong> import control regulations, the importation of <strong>all used or second-hand goods</strong> into South Africa is subject to import control and requires an ITAC permit prior to shipment:</p>\n            <ul>\n                <li><strong>Form to use:</strong> Commercial importers use form <strong>IE 461</strong> (submitted after SARS importer registration).</li>\n                <li><strong>Cost &amp; turnaround:</strong> Official SA Government guidance states that ITAC charges <strong>no service fee</strong> for issuing permits and that permits are issued within <strong>five working days in most instances</strong>.</li>\n                <li><strong>Critical warning — ITAC can refuse a permit:</strong> Do not pay a UK dealer in full or put a machine on a vessel before the permit is granted. In <em>Associated Equipment Company CC v ITAC</em> [2014] ZAGPPHC 154, the High Court dealt with ITAC refusing an import permit for used TLBs because similar new machines were manufactured locally in South Africa. Always verify permit availability with ITAC first.</li>\n            </ul>\n\n            <h3>Step 3: Check the Exact SARS Tariff Code &amp; Duty</h3>\n            <p>You will often hear pub talk that \"all agricultural tractors are duty-free\". <strong>Do not rely on blanket claims.</strong> While certain headings (such as HS 8701.10 single-axle tractors or specific agricultural wheeled tractors) carry 0% general duty, other plant machinery, earthmoving units, or haulage tractors attract duties or specific rebates. Have your clearing agent confirm the exact 8-digit tariff heading in the official <strong>SARS Tariff Book</strong> against the machine's technical spec sheet.</p>\n\n            <h3>Step 4: Calculate SARS Import VAT Using the 15% ATV Formula</h3>\n            <p>Even where customs duty is 0%, you must pay <strong>15% Import VAT</strong> to SARS when clearing the machine. SARS calculates Import VAT on the <strong>Added Tax Value (ATV)</strong>:</p>\n\n            <div class=\"callout-box callout-formula\">\n                <h4>🧮 The Official SARS Import VAT Formula (ATV)</h4>\n                <p><code>Added Tax Value (ATV) = Customs Value (FOB) + (10% × Customs Value) + Any Non-Rebated Customs Duty</code></p>\n                <p><code>Import VAT Payable = 15% × ATV</code></p>\n                <p><small><em>Note: The 10% uplift is a statutory calculation factor used by SARS (for goods not cleared from a neighboring BLNS country) and is not a separate fee paid to SARS—it increases the base on which the 15% VAT is levied.</em></small></p>\n            </div>\n\n            <h4>Worked Example: 2018 Massey Ferguson 6713 Purchased in the UK</h4>\n            <p>Suppose you buy a clean used tractor in the UK for <strong>£24,000 FOB</strong> (at an illustrative exchange rate of R23.50/£ = <strong>R564,000 Customs Value</strong>), and your clearing agent confirms 0% customs duty under the applicable agricultural tariff heading:</p>\n            <div class=\"table-wrap\">\n                <table class=\"article-table\">\n                    <thead>\n                        <tr>\n                            <th>Cost Component</th>\n                            <th>Calculation</th>\n                            <th>Amount (ZAR)</th>\n                        </tr>\n                    </thead>\n                    <tbody>\n                        <tr>\n                            <td><strong>1. Customs Value (FOB UK Price)</strong></td>\n                            <td>£24,000 × R23.50</td>\n                            <td>R564,000</td>\n                        </tr>\n                        <tr>\n                            <td><strong>2. Statutory 10% ATV Uplift</strong></td>\n                            <td>10% of R564,000 (calculation figure only)</td>\n                            <td>(R56,400)</td>\n                        </tr>\n                        <tr>\n                            <td><strong>3. Customs Duty</strong></td>\n                            <td>0% (verified tariff code example)</td>\n                            <td>R0</td>\n                        </tr>\n                        <tr>\n                            <td><strong>4. Added Tax Value (ATV)</strong></td>\n                            <td>R564,000 + R56,400 + R0</td>\n                            <td><strong>R620,400</strong></td>\n                        </tr>\n                        <tr>\n                            <td><strong>5. SARS Import VAT (15% of ATV)</strong></td>\n                            <td>15% × R620,400 (claimable if VAT-registered)</td>\n                            <td><strong>R93,060</strong></td>\n                        </tr>\n                        <tr>\n                            <td><strong>6. Est. RoRo Shipping, Insurance &amp; SA Port Clearing</strong></td>\n                            <td>Southampton → Durban/PE + biosecurity steam clean + clearing</td>\n                            <td>~R68,000</td>\n                        </tr>\n                        <tr class=\"row-total\">\n                            <td><strong>Total Cash Required to Land (Incl. Import VAT)</strong></td>\n                            <td>R564,000 + R93,060 + R68,000</td>\n                            <td><strong>R725,060</strong> (R632,000 excl. recoverable VAT)</td>\n                        </tr>\n                    </tbody>\n                </table>\n            </div>\n\n            <h3>Step 5: Diesel Sulphur (10 ppm / 50 ppm) &amp; AdBlue Checks on Modern UK Machines</h3>\n            <p>European tractors built after 2014 typically run Tier 4 Final / Stage IV or Stage V engines fitted with common-rail high-pressure injectors, Diesel Particulate Filters (DPF), and Selective Catalytic Reduction (SCR / <strong>AdBlue</strong>):</p>\n            <ul>\n                <li><strong>Diesel grade:</strong> Under South Africa's Petroleum Products Act regulations effective 1 September 2023, the permitted low-sulphur diesel grade is capped at <strong>10 ppm sulphur</strong>. However, as Grain SA has highlighted, always verify the actual cleanliness and sulphur spec of your bulk farm bowser deliveries—water contamination and dirty farm storage tanks destroy modern piezo injectors rapidly.</li>\n                <li><strong>AdBlue (32.5% urea):</strong> As TVH South Africa notes, AdBlue must strictly conform to ISO 22241 (32.5% high-purity urea in demineralised water). If a Stage V tractor is used only for light yard jobs where exhaust temperatures stay too low, or if AdBlue is stored in direct sunlight on a 38°C farm, urea crystals can block the SCR dosing injector.</li>\n            </ul>\n\n            <div class=\"callout-box callout-legal\">\n                <h4>📌 Official Sources &amp; Compliance Note</h4>\n                <p class=\"source-note\"><em>General information only — always confirm tariff codes, permit rules, and tax treatment with a licensed customs clearing agent before buying. Last checked: 20 October 2026. Sources: <a href=\"https://itac.org.za/import-control/\" target=\"_blank\" rel=\"noopener\">ITAC Import Control</a> | <a href=\"https://www.gov.za/services/import/import-permit-general-goods\" target=\"_blank\" rel=\"noopener\">SA Gov IE 461 Permit Guide</a> | <a href=\"https://www.sars.gov.za/customs-and-excise/duties-and-taxes/duties-and-taxes-for-importers/\" target=\"_blank\" rel=\"noopener\">SARS Duties &amp; Taxes for Importers</a> | <a href=\"https://source.acts.co.za/petroleum-products-act-1977/r784_5__permitted_diesel_grade.php\" target=\"_blank\" rel=\"noopener\">Petroleum Products Act Regs (10 ppm Diesel)</a> | <a href=\"https://www.tvh.com/en-za/learning-hub/engine-products-that-make-a-difference-for-agricultural-machines\" target=\"_blank\" rel=\"noopener\">TVH SA AdBlue Guide</a>.</em></p>\n            </div>\n        "}, {"id": 4, "code": "A2", "priority_badge": "★4 Priority", "priority_rank": 4, "title": "Buying a used tractor: the checks to do before you pay (hours, leaks, hydraulics, PTO, paperwork)", "slug": "buying-used-tractor-checks-before-you-pay-hours-hydraulics-pto", "category": "Buying Guides", "reader": "Farmer, Contractor (F, C)", "intent": "Compare / Action", "read_time": "8 min read", "default_machine_type": "Tractor", "default_origin": "Used in SA", "last_checked": "20 October 2026", "summary": "A fresh coat of 2K green or red paint and new rear tyres can hide a R120,000 transmission rebuild. Take this 6-point mechanical and paperwork inspection checklist to the yard before you pay a deposit.", "models_mentioned": ["John Deere 6110M", "Massey Ferguson 5710", "New Holland TT4.75", "Landini Landpower 135"], "key_takeaways": ["Never inspect a tractor that has already been warmed up before you arrive—feel the exhaust manifold first to guarantee a genuine cold start.", "Cross-check the hour meter against clutch pedal steel wear, drawbar clevis ovaling, and seat/steering wear.", "Test the 3-point linkage and hydraulics once the transmission oil is hot (after 20 minutes of work), not when cold oil masks worn pump clearances.", "Verify the stamped chassis VIN against the manufacturer plate, NATIS RC1 certificate, and bank settlement letter."], "body_html": "\n            <p class=\"lead-para\">Nothing beats the feeling of finding a clean, honest 100 hp workhorse like a <strong>Massey Ferguson 5710</strong>, <strong>John Deere 6110M</strong>, or <strong>New Holland TT4.75</strong> that has been greased every morning and serviced on the dot. Equally, nothing ruins a planting season faster than discovering that your \"3,400-hour bargain\" actually has 9,400 hours and a slipping wet-clutch pack once the hydraulic oil warms up.</p>\n\n            <p>Whether you are inspecting a tractor in Standerton, Worcester, or via video call in the UK, work through these six mechanical and paperwork checks systematically.</p>\n\n            <h3>1. Do the Recorded Hours Match the Metal?</h3>\n            <p>Digital dashboards can be replaced and mechanical cables break. Look at the high-contact wear points:</p>\n            <ul>\n                <li><strong>Clutch and brake pedals:</strong> At 2,500 genuine hours, the factory tread pattern or original rubber pad should still have life. If the steel pedal corners are worn smooth like river stones—or have brand-new rubber pads fitted onto a freshly painted pedal arm—be suspicious.</li>\n                <li><strong>Drawbar &amp; hitch pin hole:</strong> A round hole means moderate draft work. An egg-shaped hole worn 8 mm oval means thousands of hours pulling heavy trailed discs or chaser bins.</li>\n                <li><strong>Lower link balls &amp; stabiliser bars:</strong> Check for heavy slap, welded repairs, or stripped lift-rod threads.</li>\n            </ul>\n\n            <h3>2. The Cold-Start Test &amp; Crankcase Blow-By</h3>\n            <p>When you book a viewing, tell the seller: <em>\"Please leave the tractor stone cold—do not start it that morning.\"</em></p>\n            <ul>\n                <li>Walk straight to the engine and touch the exhaust manifold and engine block before turning the key.</li>\n                <li>Have someone else crank it while you watch the exhaust stack: a brief puff of dark grey on start-up is normal on mechanical injectors, but <strong>lingering blue smoke</strong> points to oil burning (worn rings/valve guides/turbo seals) and <strong>thick white eye-stinging smoke</strong> on a cold morning points to low compression or injector/coolant trouble.</li>\n                <li>Once at operating temperature, locate the crankcase breather tube (or carefully open the oil filler cap) and check for pulsing fumes or oil droplets—heavy blow-by means cylinder/ring wear.</li>\n            </ul>\n\n            <h3>3. Hydraulics &amp; 3-Point Linkage (Test When Hot!)</h3>\n            <p>Cold hydraulic/transmission oil is thick and hides internal pump wear. Run the tractor for at least 20–30 minutes until the backend casing is warm to the touch, then:</p>\n            <ul>\n                <li>Hitch a heavy implement (plough, ripper, or full pallet on forks) and raise the 3-point linkage at low idle. If it shudders, groans, or refuses to lift until you rev to 1,800 rpm, the hydraulic pump or priority valve needs attention.</li>\n                <li>With the implement raised in the air, switch the engine off and watch the linkage for 10 minutes—or watch with the engine idling for \"hiccuping\" (where the linkage drops an inch and jerks back up every few seconds due to leaking internal lift-cylinder seals).</li>\n            </ul>\n\n            <h3>4. PTO Engagement (540 / 1000 RPM) &amp; Transmission Shuttle</h3>\n            <ul>\n                <li>Engage the PTO at low revs and listen for chatter in the PTO clutch pack. Disengage it and check that the <strong>PTO brake</strong> stops the shaft from spinning cleanly.</li>\n                <li>Inspect the 6-spline or 21-spline shaft: twisted splines mean the tractor was run on a heavy baler, mulcher, or slasher with a seized slip clutch.</li>\n                <li>Drive through every gear range and test the forward/reverse power shuttle both cold and hot—any delay, harsh bang, or creeping in neutral signals clutch pack calibration or seal wear.</li>\n            </ul>\n\n            <h3>5. 4WD Front Axle, Kingpins &amp; Loader Mounts</h3>\n            <p>If the tractor has a front-end loader—or if you are checking a TLB—jack the front axle off the ground:</p>\n            <ul>\n                <li>Grab each front wheel at 12-and-6 o'clock and rock hard to check <strong>kingpin bushes and wheel bearings</strong>.</li>\n                <li>Check the centre axle pivot bush for excessive fore-and-aft play and inspect the inner hub oil seals for weeping gear oil mixed with field dust.</li>\n            </ul>\n\n            <h3>6. Paperwork, Serial Plates &amp; Finance Encumbrance Check</h3>\n            <ul>\n                <li>Match the <strong>VIN / chassis number stamped into the cast iron frame</strong> against the riveted serial plate and the <strong>NATIS RC1 registration certificate</strong>.</li>\n                <li>If buying privately or through a smaller broker, insist on written proof that any prior bank Instalment Sale Agreement has been settled in full before transferring funds.</li>\n            </ul>\n        "}, {"id": 5, "code": "A1", "priority_badge": "★5 Priority", "priority_rank": 5, "title": "Japanese vs European tractors: which used imports make sense on a South African farm?", "slug": "japanese-vs-european-tractors-used-imports-south-african-farm", "category": "Buying Guides", "reader": "Farmer, Dealer (F, D)", "intent": "Compare", "read_time": "7 min read", "default_machine_type": "Tractor", "default_origin": "Imported from UK", "last_checked": "20 October 2026", "summary": "Kubota, Yanmar and Iseki vs John Deere, Massey Ferguson, New Holland and Fendt. An enthusiast's side-by-side comparison of weight, draft traction, bevel-gear agility, spares support, and resale value in South Africa.", "models_mentioned": ["Kubota M7040", "Kubota L4508", "Yanmar EF494T", "Iseki TG6490", "Massey Ferguson 5710", "John Deere 6110M", "New Holland TD5.90", "Fendt 313 Vario"], "key_takeaways": ["Japanese tractors (Kubota, Yanmar, Iseki) excel in orchards, vineyards, tunnels, poultry houses, and rotary PTO work where light footprint and tight bevel-gear turning radius matter.", "European tractors (Massey Ferguson, John Deere, New Holland, Fendt) dominate heavy draft tillage, ripper/disc work, and high-speed road haulage thanks to heavier cast frames and high hydraulic flow.", "Never buy a grey-import model without first verifying local dealer parts support and radiator cooling capacity for 38°C SA summer afternoons.", "Mainstream models with established SA dealer networks are far easier to finance through commercial brokers."], "body_html": "\n            <p class=\"lead-para\">Put two farmers in a coop coffee shop and ask whether a 70–95 hp tractor should be a Japanese <strong>Kubota M7040 / M9540</strong> or a European-spec <strong>Massey Ferguson 5710 / John Deere 6110M</strong>, and you will get an hour of passionate debate. The truth is that Japanese and European engineers design tractors for completely different primary jobs.</p>\n\n            <p>Understanding that design philosophy is the secret to buying the right machine for your soil and crop.</p>\n\n            <h3>1. Weight-to-Horsepower: PTO Nimbleness vs Pure Draft Pull</h3>\n            <p>Japanese agriculture was built around wet paddy fields, tight vegetable plots, and PTO-driven rotavators. As a result, tractors from <strong>Kubota, Yanmar, and Iseki</strong> are engineered to be remarkably light, compact, and agile for their horsepower, using sealed <strong>bevel-gear front axles</strong> that can turn tighter than almost any U-joint axle on the market.</p>\n            <p>European tractors from <strong>Massey Ferguson, John Deere, New Holland, Case IH, and Fendt</strong> were built for heavy mouldboard ploughing, subsoiling, and pulling 16-tonne silage trailers at 40–50 km/h between farms. They carry far more unballasted cast-iron weight, longer wheelbases, and high-capacity closed-centre hydraulics.</p>\n\n            <div class=\"table-wrap\">\n                <table class=\"article-table\">\n                    <thead>\n                        <tr>\n                            <th>Comparison Factor</th>\n                            <th>Japanese Design (Kubota, Yanmar, Iseki)</th>\n                            <th>European Design (Massey, Deere, New Holland, Fendt)</th>\n                        </tr>\n                    </thead>\n                    <tbody>\n                        <tr>\n                            <td><strong>Horsepower Sweet Spot</strong></td>\n                            <td>20 hp to 95 hp (Compact, Orchard, Vineyard &amp; Light Utility)</td>\n                            <td>75 hp to 300+ hp (Utility, Row-Crop, Heavy Tillage &amp; Haulage)</td>\n                        </tr>\n                        <tr>\n                            <td><strong>Unballasted Weight (70–90 hp class)</strong></td>\n                            <td>~2,400 kg – 3,100 kg (low soil compaction, needs wheel weights for heavy draft)</td>\n                            <td>~3,800 kg – 4,800 kg (planted, stable with heavy mounted implements)</td>\n                        </tr>\n                        <tr>\n                            <td><strong>Front Axle &amp; Turning</strong></td>\n                            <td>Sealed bevel-gear front axle; tight headland turns between 2.5m orchard rows</td>\n                            <td>Heavy-duty planetary U-joint axle (often suspended on UK imports); built for loader &amp; draft load</td>\n                        </tr>\n                        <tr>\n                            <td><strong>SA Spares &amp; Dealer Footprint</strong></td>\n                            <td>Kubota has a very strong official SA dealer network; check parts carefully on older grey-import Yanmar/Iseki models</td>\n                            <td>Extensive nationwide dealer + aftermarket parts support for MF, John Deere, and New Holland</td>\n                        </tr>\n                        <tr>\n                            <td><strong>Finance &amp; Resale Liquidity</strong></td>\n                            <td>Official SA-spec Kubota models finance easily; grey imports without NATIS papers are usually cash-only</td>\n                            <td>High acceptance with SA asset financiers when under 7–8 years old with clean serial/import papers</td>\n                        </tr>\n                    </tbody>\n                </table>\n            </div>\n\n            <h3>2. The \"Grey Import\" Trap to Avoid</h3>\n            <p>Be careful distinguishing between <strong>officially supported models</strong> (like Kubota's L-series and M-series sold across South Africa with full parts backing) and container-loads of 25-year-old domestic-market Japanese grey imports with Japanese-only dash decals, no ROPS safety certification, and no NATIS registration papers. Financiers will not touch uncertified grey imports, and waiting 6 weeks for a crown-and-pinion gear from Osaka during harvest will wipe out any purchase price saving.</p>\n\n            <h3>3. Our Verdict: Which Should You Buy?</h3>\n            <ul>\n                <li><strong>Buy Japanese (especially Kubota M-series / L-series) if:</strong> You farm macadamias, citrus, table grapes, berries, tunnels, poultry houses, or smallholdings where manoeuvrability, low fuel burn on PTO spray/mower work, and simple mechanical reliability are king.</li>\n                <li><strong>Buy European (Massey Ferguson, John Deere, New Holland) if:</strong> You pull rippers, offset discs, no-till planters, or heavy grain/timber trailers in the Free State, Mpumalanga, North West, or KZN—or if you want to import a high-spec 100–160 hp cased workhorse from the UK with cab suspension and 3-speed PTO.</li>\n            </ul>\n        "}, {"id": 6, "code": "E1", "priority_badge": "Cluster E (#20)", "priority_rank": 6, "title": "Starting small-scale agro-processing: the equipment for a first line (milling, drying, oil pressing, packing)", "slug": "starting-small-scale-agro-processing-equipment-first-line", "category": "Agro-Processing", "reader": "Farmer (F)", "intent": "Info / Compare", "read_time": "8 min read", "default_machine_type": "Agro-processing equipment", "default_origin": "New", "last_checked": "20 October 2026", "summary": "Stop giving away all your margin at the farm gate. Here is a practical breakdown of the equipment needed for a first commercial agro-processing line in South Africa—maize hammer vs roller mills, oilseed expellers, dehydrators, and form-fill-seal packing—plus how financiers assess fixed plant.", "models_mentioned": ["Roff R-70 Maize Mill", "Hippo Hammer Mill", "Drotsky S-Series", "Komet / Tinytech Oil Expeller"], "key_takeaways": ["Start with a modular, proven line (500 kg/hr to 2 tonnes/hr) backed by a South African supplier who carries wearing parts (screens, hammers, rollers, sealing jaws).", "Hammer mills (Hippo, Drotsky) are unbeatable for livestock feed and straight-run meal; compact roller mills (like the Roff R-70) are essential if your local market demands white super maize meal.", "When financing agro-processing plant, lenders focus heavily on 3-phase power availability, supplier installation warranty, and signed offtake letters from local retailers or feedlots."], "body_html": "\n            <p class=\"lead-para\">Selling raw maize, sunflower seed, or wet cull fruit at spot commodity prices leaves you exposed to transport costs and market swings. Adding a compact, well-engineered first-stage processing line on the farm—or in a peri-urban industrial shed—lets you capture the wholesale and local retail margin while turning byproducts (like hominy chop or oilcake) into livestock feed.</p>\n\n            <p>Here are the four most practical entry-level agro-processing lines in South Africa, the actual machinery involved, and what equipment financiers ask before funding a line.</p>\n\n            <h3>1. Maize &amp; Grain Milling: Hammer Mill vs Roller Mill</h3>\n            <ul>\n                <li><strong>Hammer Mills (e.g., Hippo, Drotsky):</strong> Simple, tough, and inexpensive to maintain. Rotating hardened steel hammers pulverise grain through a perforated screen. Ideal for cattle/poultry feed rations, crushed maize, and straight-run (\"sifted/unsifted\") meal for rural markets. Power options range from tractor PTO to 15–55 kW 3-phase electric motors.</li>\n                <li><strong>Compact Roller Mills (e.g., Roff R-70 / R-40 turnkey mills):</strong> If you want to pack branded <strong>Super Maize Meal</strong> for supermarkets and wholesalers, a hammer mill won't cut it because it shatters the bran and germ into the flour. A roller mill uses a pre-cleaner, conditioner, degermer, fluted steel chill rollers, and a plansifter to separate clean white endosperm from nutrient-rich chop (which you sell separately to feedlots).</li>\n            </ul>\n\n            <h3>2. Oilseed Pressing (Sunflower, Soya, Canola, Macadamia)</h3>\n            <p>A starter mechanical extraction line avoids hazardous solvent chemicals and consists of four core machines:</p>\n            <ol>\n                <li><strong>Seed cleaner &amp; destoner:</strong> Protects your expeller barrel from stones and tramp metal (fit a permanent magnet in the chute!).</li>\n                <li><strong>Screw Expeller Press (200–1,000 kg/hr):</strong> Mechanically crushes the seed into crude oil and high-protein press cake (oilcake).</li>\n                <li><strong>Plate-and-Frame Filter Press + Settling Tanks:</strong> Removes fine meal (\"foots\") so the oil is crystal clear without chemical refining.</li>\n                <li><strong>Semi-automatic volumetric bottle/jerrycan filler:</strong> Fills 750 ml, 2 L, 5 L, and 20 L containers for local bakeries, takeaways, and spaza wholesalers.</li>\n            </ol>\n\n            <h3>3. Fruit, Vegetable &amp; Herb Dehydration</h3>\n            <p>For mango, citrus, banana, chilli, moringa, or macadamia drying, look at insulated <strong>heat-pump cabinet tray dryers</strong> or biomass-assisted hot-air tunnel dryers paired with a stainless-steel washing table, commercial slicer/dicer, and a nitrogen-flushed or vacuum pouch sealer.</p>\n\n            <h3>4. How SA Financiers Evaluate Agro-Processing Equipment</h3>\n            <p>Unlike a John Deere tractor that a bank can easily auction if things go wrong, agro-processing equipment is bolted to a concrete floor. To get a \"Yes\" from an equipment finance broker:</p>\n            <ul>\n                <li><strong>Buy from a reputable SA-supported manufacturer or agent</strong> who issues a formal quote with serialised machines, installation, and local spares support.</li>\n                <li><strong>Keep components modular and movable</strong> (skid-mounted mills, standalone pack lines) rather than spending half the budget on civil building works—asset financiers fund <em>movable serialised machinery</em>, not bricks, mortar, or Eskom transformers.</li>\n                <li><strong>Show your power &amp; offtake plan:</strong> Include a 1-page summary showing your 3-phase Eskom or solar-diesel hybrid power capacity and 2–3 letters of intent from local wholesalers, feedlots, or stores ready to buy your output.</li>\n            </ul>\n        "}];
+    const DEFAULT_LEADS = [{"id": "HR-2026-001", "created_at": "2026-10-22 14:15 SAST (UTC+2)", "name": "Hendrik van der Merwe", "mobile": "+27 82 451 9082", "whatsapp_ok": true, "email": "hendrik@vdmboerdery.co.za", "province": "Free State", "equipment_type": "Tractor", "machine_details": "2019 Massey Ferguson 6713 (130hp Cab 4WD, ~2,800 hrs)", "origin": "Imported from UK", "price_band": "R750k to R2m", "timeline": "Within 1 month", "entity_type": "Company or CC", "consent_share": true, "consent_marketing": true, "consent_text_version": "v1.0-2026-10", "consent_timestamp": "2026-10-22T14:15:10+02:00", "years_trading": "5+ years", "turnover_band": "Over R5m", "deposit_available": "Yes", "specific_quote_link": "https://buffalotractors.demo/uk-stock/mf-6713-2019", "statements_ready": "Yes", "grade": "Hot", "status": "qualified", "source": "article_C1_uk_import"}, {"id": "HR-2026-002", "created_at": "2026-10-22 19:40 SAST (UTC+2)", "name": "Sipho Dlamini (KZN Civils & Plant)", "mobile": "+27 83 719 3340", "whatsapp_ok": true, "email": "sipho@kzncivils.co.za", "province": "KwaZulu-Natal", "equipment_type": "TLB / Earthmoving", "machine_details": "Used JCB 3CX Eco or Bell 315SL 4x4 TLB", "origin": "Used in SA", "price_band": "R250k to R750k", "timeline": "3 to 6 months", "entity_type": "Company or CC", "consent_share": true, "consent_marketing": false, "consent_text_version": "v1.0-2026-10", "consent_timestamp": "2026-10-22T19:40:22+02:00", "years_trading": "2 to 5 years", "turnover_band": "R1m to R5m", "deposit_available": "Not sure", "specific_quote_link": "Comparing two dealer units in Pinetown", "statements_ready": "Yes", "grade": "Warm", "status": "contacted", "source": "dealer_widget_buffalo_tractors"}];
+    const DEALER_LISTINGS = [{"stock_id": "BT-UK-104", "title": "2018 Massey Ferguson 5710 Global (4WD Cab)", "hours": "3,150 hrs", "location": "In Stock — Bothaville Yard (Ex-UK Clean Spec)", "cash_price": "R 465,000 (excl. VAT)", "monthly_est": "R 8,900 / pm*", "price_band": "R250k to R750k", "equipment_type": "Tractor", "origin": "Used in SA", "highlights": "Dyna-4 16x16 shuttle, 4.4L AGCO Power 100hp, dry backend, verified cold-start & PTO test."}, {"stock_id": "BT-SA-219", "title": "2017 JCB 3CX Contractor 4x4 TLB", "hours": "4,420 hrs", "location": "In Stock — Gauteng Yard (NATIS RC1 Ready)", "cash_price": "R 685,000 (excl. VAT)", "monthly_est": "R 13,100 / pm*", "price_band": "R250k to R750k", "equipment_type": "TLB / Earthmoving", "origin": "Used in SA", "highlights": "4-in-1 front bucket, Extradig dipper, hammer piping, tight kingpins, service history."}, {"stock_id": "BT-UK-308", "title": "2019 John Deere 6115M (TLS Front Axle, UK Spec)", "hours": "3,680 hrs", "location": "UK Partner Yard — Yorkshire (£26,500 FOB / ~R625k Landed)", "cash_price": "R 625,000 est. landed (excl. VAT)", "monthly_est": "R 11,950 / pm*", "price_band": "R250k to R750k", "equipment_type": "Tractor", "origin": "Imported from UK", "highlights": "PowerQuad Plus 24/24, 115hp, full UK main-dealer history, ITAC IE 461 permit pack ready."}];
+    const STORAGE_KEY = "harvestroute_phase1_leads_v1";
+
+    let currentCategory = "All";
+    let activeLeadId = null;
+
+    function getLeads() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_LEADS));
+          return [...DEFAULT_LEADS];
+        }
+        return JSON.parse(raw);
+      } catch (e) {
+        return [...DEFAULT_LEADS];
+      }
+    }
+
+    function saveLeads(leads) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
+      } catch (e) {}
+      updateLeadBadge();
+    }
+
+    function updateLeadBadge() {
+      const leads = getLeads();
+      const badge = document.getElementById("lead-count-badge");
+      if (badge) badge.textContent = leads.length;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+
+      const panel = document.getElementById("panel-" + tabName);
+      const btn = document.getElementById("tab-btn-" + tabName);
+      if (panel) panel.classList.add("active");
+      if (btn) btn.classList.add("active");
+
+      if (tabName === "articles") {
+        closeArticle();
+      }
+      if (tabName === "leads") {
+        renderLeadsTable();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".pill-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-cat") === cat);
+      });
+      renderArticles();
+    }
+
+    function renderArticles() {
+      const allPill = document.querySelector('.pill-btn[data-cat="All"]');
+      if (allPill) allPill.textContent = `All (${ARTICLES.length})`;
+      const query = (document.getElementById("article-search").value || "").toLowerCase().trim();
+      const grid = document.getElementById("articles-grid");
+      const haystack = a => [a.title, a.summary, a.category, (a.models_mentioned || []).join(" "),
+        (a.key_takeaways || []).join(" ")].join(" ").toLowerCase();
+      let filtered = ARTICLES.filter(a => {
+        const matchesCat = currentCategory === "All" || a.category === currentCategory;
+        const matchesQuery = !query || haystack(a).includes(query) || (a.code || "").toLowerCase() === query;
+        return matchesCat && matchesQuery;
+      });
+      // No exact phrase match (e.g. "45hp compact tractor under R400k"):
+      // fall back to matching the meaningful words, best matches first.
+      if (query && filtered.length === 0) {
+        const STOP = ["the", "and", "for", "with", "under", "over", "from", "looking", "need", "want", "machine", "used", "new", "buy", "cheap", "about", "what", "which", "best"];
+        const words = query.split(/[^a-z0-9-]+/).filter(w => w.length >= 3 && !STOP.includes(w) && !/^r?\d/.test(w));
+        if (words.length) {
+          filtered = ARTICLES
+            .filter(a => currentCategory === "All" || a.category === currentCategory)
+            .map(a => ({ a, hits: words.filter(w => haystack(a).includes(w)).length }))
+            .filter(x => x.hits > 0)
+            .sort((x, y) => y.hits - x.hits)
+            .map(x => x.a);
+        }
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="panel-card" style="grid-column:1/-1;text-align:center;">No articles match your filter. <button class="btn btn-forest" onclick="setCategory('All')">Reset Filters</button></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(a => `
+        <article class="article-card">
+          <div>
+            <div class="card-meta">
+              <span class="badge-code">${a.code}</span>
+              <span class="badge-cat">${a.category}</span>
+              <span class="badge-prio">${a.priority_badge}</span>
+              <span style="color:var(--text-muted);margin-left:auto;">${a.read_time}</span>
+            </div>
+            <h3 onclick="openArticle(${a.id})">${a.title}</h3>
+            <p class="summary">${a.summary}</p>
+            <div class="model-tags">
+              ${(a.models_mentioned || []).map(m => `<span class="model-tag">${m}</span>`).join("")}
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-forest" style="padding:0.45rem 0.85rem;font-size:0.84rem;" onclick="openArticle(${a.id})">
+              Read Full Guide →
+            </button>
+            <button class="btn btn-amber" style="padding:0.45rem 0.85rem;font-size:0.84rem;"
+              onclick="openFinanceWithPrefill('${a.default_machine_type}', '${a.default_origin}', 'R250k to R750k', '${(a.models_mentioned && a.models_mentioned[0]) || ''}', 'card_${a.code}')">
+              Request Finance
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openArticle(id) {
+      const a = ARTICLES.find(item => item.id === id);
+      if (!a) return;
+      document.getElementById("articles-list-container").style.display = "none";
+      const reader = document.getElementById("article-reader");
+      reader.classList.add("active");
+
+      document.getElementById("reader-badges").innerHTML = `
+        <span class="badge-code">${a.code}</span>
+        <span class="badge-cat">${a.category}</span>
+        <span class="badge-prio">${a.priority_badge}</span>
+      `;
+      document.getElementById("reader-title").textContent = a.title;
+      document.getElementById("reader-byline").textContent = `Target Reader: ${a.reader} • ${a.read_time} • Last Verified: ${a.last_checked}`;
+      document.getElementById("reader-takeaways").innerHTML = (a.key_takeaways || []).map(t => `<li>${t}</li>`).join("");
+      document.getElementById("reader-body").innerHTML = a.body_html;
+      document.dispatchEvent(new CustomEvent("hr:article-opened", { detail: { id: a.id, code: a.code } }));
+
+      const ctaBtn = document.getElementById("reader-finance-cta");
+      ctaBtn.onclick = () => openFinanceWithPrefill(
+        a.default_machine_type,
+        a.default_origin,
+        "R250k to R750k",
+        (a.models_mentioned && a.models_mentioned[0]) || "",
+        "article_" + a.code
+      );
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function closeArticle() {
+      document.getElementById("article-reader").classList.remove("active");
+      document.getElementById("articles-list-container").style.display = "block";
+    }
+
+    function openFinanceWithPrefill(equipmentType, origin, priceBand, details, source) {
+      switchTab("finance");
+      if (equipmentType) document.getElementById("fin-equipment").value = equipmentType;
+      if (origin) document.getElementById("fin-origin").value = origin;
+      if (priceBand) document.getElementById("fin-price").value = priceBand;
+      if (details !== undefined) document.getElementById("fin-details").value = details;
+      if (source) document.getElementById("fin-source").value = source;
+      document.getElementById("finance-step2-box").classList.remove("active");
+    }
+
+    function computeLeadGrade(lead) {
+      let score = 0;
+      if (lead.price_band === "R750k to R2m" || lead.price_band === "Over R2m") score += 2;
+      else if (lead.price_band === "R250k to R750k") score += 1;
+
+      if (lead.timeline === "Within 1 month" || lead.timeline === "1 to 3 months") score += 2;
+      else if (lead.timeline === "3 to 6 months") score += 1;
+
+      if (lead.entity_type === "Company or CC" || lead.entity_type === "Trust") score += 1;
+      if (lead.deposit_available === "Yes") score += 2;
+      if (lead.statements_ready === "Yes") score += 1;
+      if (lead.years_trading === "5+ years" || lead.years_trading === "2 to 5 years") score += 1;
+
+      if (score >= 6) return "Hot";
+      if (score >= 3) return "Warm";
+      return "Cold";
+    }
+
+    // submitStep1 / submitStep2 / submitBuyersPack live in core/static/core/leads.js
+
+    function renderDealerListings() {
+      const grid = document.getElementById("dealer-listings-grid");
+      grid.innerHTML = DEALER_LISTINGS.map(d => `
+        <div class="dealer-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.78rem;margin-bottom:0.4rem;">
+              <span class="badge-code">Stock #${d.stock_id}</span>
+              <span class="badge-cat">${d.origin}</span>
+            </div>
+            <h3 style="font-size:1.1rem;color:var(--forest-dark);margin-bottom:0.35rem;">${d.title}</h3>
+            <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.5rem;">
+              <strong>Hours:</strong> ${d.hours} • <strong>Location:</strong> ${d.location}
+            </div>
+            <p style="font-size:0.86rem;color:var(--text-main);">${d.highlights}</p>
+            <div class="dealer-price-box">
+              <div>
+                <div style="font-size:0.74rem;color:var(--text-muted);">Cash Price</div>
+                <strong style="font-size:0.98rem;color:var(--forest-dark);">${d.cash_price}</strong>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.74rem;color:var(--text-muted);">Indicative ISA (60m)</div>
+                <strong style="font-size:1.02rem;color:var(--amber-dark);">${d.monthly_est}</strong>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-amber" style="width:100%;"
+            onclick="openFinanceWithPrefill('${d.equipment_type}', '${d.origin}', '${d.price_band}', '${d.title} (Stock ${d.stock_id})', 'dealer_widget_${d.stock_id}')">
+            Finance from ${d.monthly_est} →
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function esc(value) {
+      return String(value === undefined || value === null ? "" : value)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function renderLeadsTable() {
+      const leads = getLeads();
+      const tbody = document.getElementById("leads-tbody");
+      tbody.innerHTML = leads.map(l => `
+        <tr>
+          <td>
+            <strong>${esc(l.id)}</strong><br/>
+            <span style="font-size:0.78rem;color:var(--text-muted);">${esc(l.created_at)}</span><br/>
+            <span class="badge-code" style="font-size:0.7rem;">src: ${esc(l.source)}</span>
+          </td>
+          <td>
+            <strong>${esc(l.name)}</strong><br/>
+            <span>${esc(l.mobile)}</span> ${l.whatsapp_ok ? '<span class="badge-cat" style="font-size:0.68rem;">WhatsApp OK</span>' : ''}<br/>
+            <span style="font-size:0.8rem;color:var(--text-muted);">${esc(l.email)} • ${esc(l.province)}</span>
+          </td>
+          <td>
+            <strong>${esc(l.equipment_type)}</strong> (${esc(l.origin)})<br/>
+            <span style="font-size:0.82rem;color:var(--text-muted);">${esc(l.machine_details)}</span>
+          </td>
+          <td>
+            <strong>${esc(l.price_band)}</strong><br/>
+            <span style="font-size:0.8rem;">${esc(l.timeline)}</span><br/>
+            <span style="font-size:0.78rem;color:var(--text-muted);">${esc(l.entity_type)}</span>
+          </td>
+          <td style="font-size:0.82rem;">
+            Trading: <strong>${esc(l.years_trading || '-')}</strong><br/>
+            Turnover: <strong>${esc(l.turnover_band || '-')}</strong><br/>
+            Deposit: <strong>${esc(l.deposit_available || '-')}</strong><br/>
+            Statements: <strong>${esc(l.statements_ready || '-')}</strong>
+          </td>
+          <td style="font-size:0.78rem;">
+            Share: <strong>${l.consent_share ? 'YES' : 'NO'}</strong><br/>
+            Mktg: <strong>${l.consent_marketing ? 'YES' : 'NO'}</strong><br/>
+            <span style="color:var(--text-muted);">${esc(l.consent_text_version)}</span>
+          </td>
+          <td>
+            <span class="grade-badge grade-${esc(l.grade)}">${esc(l.grade)}</span><br/>
+            <span style="font-size:0.75rem;color:var(--text-muted);">${esc(l.status)}</span>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function exportLeadsCSV() {
+      const leads = getLeads();
+      const headers = [
+        "id","created_at","name","mobile","whatsapp_ok","email","province",
+        "equipment_type","machine_details","origin","price_band","timeline",
+        "entity_type","years_trading","turnover_band","deposit_available",
+        "statements_ready","grade","status","source","consent_share",
+        "consent_marketing","consent_text_version","consent_timestamp"
+      ];
+      const rows = [headers.join(",")];
+      leads.forEach(l => {
+        const vals = headers.map(h => {
+          const v = l[h] === undefined || l[h] === null ? "" : String(l[h]).replace(/"/g, '""');
+          return `"${v}"`;
+        });
+        rows.push(vals.join(","));
+      });
+      const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "harvestroute_finance_leads_2026.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function resetDemoLeads() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_LEADS));
+      updateLeadBadge();
+      renderLeadsTable();
+    }
+
+    // Initialize on load
+    document.addEventListener("DOMContentLoaded", () => {
+      updateLeadBadge();
+      renderArticles();
+      renderDealerListings();
+      renderLeadsTable();
+    });
+  </script>
+<script src="{% static 'core/import_guide.js' %}"></script>
+<script src="{% static 'core/leads.js' %}"></script>
+<script src="{% static 'core/calculator.js' %}"></script>
+<script src="{% static 'core/guides_hooks.js' %}"></script>
+</body>
+</html>
