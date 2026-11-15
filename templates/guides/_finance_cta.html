@@ -1,0 +1,10 @@
+<aside class="cta-band guide-cta" aria-labelledby="cta-{{ cta_id|default:'finance' }}">
+  <div>
+    <h2 id="cta-{{ cta_id|default:'finance' }}">{{ cta_title|default:"Need finance for this machine?" }}</h2>
+    <p>Work out a monthly repayment, then send a 60-second enquiry. With your consent, an independent SA finance broker contacts you. No ID number or bank statements needed in step 1.</p>
+  </div>
+  <div class="cta-actions">
+    <a class="btn-generate" href="{% url 'finance' %}?{{ cta_query|default:'source=guide' }}">Request finance <span aria-hidden="true">→</span></a>
+    <a class="btn-ghost" href="{% url 'finance' %}?{{ cta_query|default:'source=guide' }}#calc-box">Repayment calculator</a>
+  </div>
+</aside>

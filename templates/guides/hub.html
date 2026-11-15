@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% if query %}Search: {{ query }} | {% endif %}UK-to-South Africa machinery import guides | HarvestRoute{% endblock %}
+{% block description %}Step-by-step guides for South African buyers importing used tractors and construction machinery (excavators, TLBs, wheel loaders) from the UK through Durban, with checklists and an import VAT calculator.{% endblock %}
+{% block robots %}{% if query %}<meta name="robots" content="noindex, follow" />{% endif %}{% endblock %}
+{% block og_title %}Machinery import guides: UK to South Africa{% endblock %}
+
+{% block content %}
+<section class="page-hero" aria-labelledby="hub-title">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap page-hero-inner">
+    <p class="eyebrow">Guides</p>
+    <h1 id="hub-title">Importing machinery from the UK to South Africa</h1>
+    <p class="subline">Two step-by-step guides: one for tractors and farm machinery, one for construction plant. Each has a checklist that saves your progress and an import VAT estimate.</p>
+    <form class="prompt-box prompt-box-sm" action="{% url 'guides_hub' %}" method="get" role="search">
+      <label class="visually-hidden" for="hub-q">Search the guides</label>
+      <input id="hub-q" name="q" type="search" maxlength="120" autocomplete="off" value="{{ query }}" placeholder="Search, e.g. TLB, tractor, VAT" />
+      <button type="submit" class="btn-generate">Search <span aria-hidden="true">→</span></button>
+    </form>
+  </div>
+</section>
+
+<section class="section section-tight" aria-labelledby="guides-title">
+  <div class="wrap">
+    {% if query %}
+      <h2 id="guides-title" class="list-title">
+        {% if guides %}Guides matching “{{ query }}”{% else %}No guide matches “{{ query }}” yet. Here are all our guides:{% endif %}
+      </h2>
+      {% if wants_finance %}
+        <p class="notice">Looking for finance? <a href="{% url 'finance' %}?source=guides_search">Use the repayment calculator and finance enquiry form</a>.</p>
+      {% endif %}
+    {% else %}
+      <h2 id="guides-title" class="list-title">All guides</h2>
+    {% endif %}
+    <div class="guide-grid">
+      {% for g in guides|default:all_guides %}
+        {% include "guides/_guide_card.html" %}
+      {% endfor %}
+    </div>
+    {% if query %}<p class="notice"><a href="{% url 'guides_hub' %}">Clear search and show all guides</a></p>{% endif %}
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="wrap">
+    {% include "guides/_finance_cta.html" with cta_title="Already found a machine?" cta_query="source=guides_hub" cta_id="hub" %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Old links like /guides/#finance or /guides/#article-C2 (hash is never sent to the server).
+  (function () {
+    var h = (location.hash || "").toLowerCase();
+    if (h === "#finance") location.replace("{% url 'finance' %}");
+    else if (h === "#buyers-pack") location.replace("{% url 'buyers_pack' %}");
+    else if (h === "#article-c2") location.replace("{% url 'guide_detail' 'importing-tractors-uk-to-south-africa' %}");
+  })();
+</script>
+{% endblock %}

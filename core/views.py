@@ -1,23 +1,28 @@
 import json
 import re
 import secrets
+from urllib.parse import urlencode
 
+from django.conf import settings
 from django.contrib.admin.views.decorators import staff_member_required
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.db import IntegrityError
-from django.http import JsonResponse
+from django.http import Http404, HttpResponse, HttpResponsePermanentRedirect, JsonResponse
 from django.shortcuts import render
+from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_POST
 
+from .credits import IMAGE_CREDITS
+from .guides import GUIDES, GUIDES_BY_SLUG, LEGACY_ARTICLE_REDIRECTS, other_guides, search_guides
 from .models import Article, BuyersPackSignup, FinanceLead
 
 CONSENT_TEXT_VERSION = "v1.0-2026-10"
 SESSION_LEAD_KEY = "hr_step1_lead_id"
 
-# Allowed values mirror the <select> options in templates/index.html.
+# Allowed values mirror the <select> options in templates/finance.html and buyers_pack.html.
 PROVINCES = [
     "Free State", "Western Cape", "Gauteng", "KwaZulu-Natal", "Mpumalanga",
     "Limpopo", "North West", "Eastern Cape", "Northern Cape",
@@ -43,13 +48,96 @@ SOURCE_RE = re.compile(r"[^A-Za-z0-9_\-]")
 
 
 def landing(request):
-    return render(request, "landing.html")
+    return render(request, "landing.html", {"guides": GUIDES})
+
+
+# Old /guides/?tab=... links from the previous single-page site.
+LEGACY_TABS = {
+    "finance": "finance",
+    "buyers-pack": "buyers_pack",
+}
+
+
+def guides_hub(request):
+    """Guides index. Also keeps old links working:
+    ?article=C2 -> the tractor guide, ?tab=finance -> /finance/, etc."""
+    code = (request.GET.get("article") or "").strip().upper()[:10]
+    if code:
+        slug = LEGACY_ARTICLE_REDIRECTS.get(code)
+        if slug:
+            return HttpResponsePermanentRedirect(reverse("guide_detail", args=[slug]))
+        return HttpResponsePermanentRedirect(reverse("guides_hub"))
+
+    tab = (request.GET.get("tab") or "").strip().lower()[:30]
+    if tab:
+        target = LEGACY_TABS.get(tab, "guides_hub")
+        return HttpResponsePermanentRedirect(reverse(target))
+
+    query = (request.GET.get("q") or "").strip()[:120]
+    guides, words = search_guides(query) if query else (list(GUIDES), [])
+    wants_finance = any(w in ("finance", "loan", "repayment", "credit", "lease") for w in words)
+    return render(request, "guides/hub.html", {
+        "guides": guides,
+        "all_guides": GUIDES,
+        "query": query,
+        "wants_finance": wants_finance,
+    })
+
+
+def guide_detail(request, slug):
+    guide = GUIDES_BY_SLUG.get(slug)
+    if guide is None:
+        raise Http404("Guide not found")
+    return render(request, "guides/detail.html", {
+        "guide": guide,
+        "body_template": f"guides/body_{guide['slug']}.html",
+        "next_guides": other_guides(slug),
+        "finance_query": urlencode({
+            "equipment": guide["finance_equipment"],
+            "origin": "Imported from UK",
+            "source": "guide_" + guide["code"].lower(),
+        }),
+    })
+
+
+def _prefill(request, key, allowed):
+    value = (request.GET.get(key) or "").strip()
+    return value if value in allowed else ""
 
 
 @ensure_csrf_cookie
-def index(request):
-    """The full guides site: articles, finance form, Buyer's Pack."""
-    return render(request, "index.html")
+def finance_page(request):
+    """Request Finance: calculator plus the two-step lead form (posts to the JSON APIs)."""
+    return render(request, "finance.html", {
+        "provinces": PROVINCES,
+        "equipment_types": EQUIPMENT_TYPES,
+        "prefill_equipment": _prefill(request, "equipment", EQUIPMENT_TYPES),
+        "prefill_origin": _prefill(request, "origin", ORIGINS),
+        "prefill_source": SOURCE_RE.sub("", (request.GET.get("source") or "")[:60]) or "finance_page",
+        "guides_for_finance": GUIDES,
+    })
+
+
+@ensure_csrf_cookie
+def buyers_pack_page(request):
+    return render(request, "buyers_pack.html", {"guides": GUIDES})
+
+
+def credits_page(request):
+    return render(request, "credits.html", {"credits": IMAGE_CREDITS})
+
+
+@require_GET
+def robots_txt(request):
+    lines = [
+        "User-agent: *",
+        "Disallow: /admin/",
+        "Disallow: /api/",
+        "",
+        f"Sitemap: {settings.SITE_URL}{reverse('sitemap')}",
+        "",
+    ]
+    return HttpResponse("\n".join(lines), content_type="text/plain; charset=utf-8")
 
 
 def articles_api(request):
@@ -110,7 +198,7 @@ def _is_spam(data):
 
 
 def compute_lead_grade(lead):
-    """Server-side copy of computeLeadGrade() in the template."""
+    """Lead grade used to prioritise enquiries (Hot / Warm / Cold)."""
     score = 0
     if lead.price_band in ("R750k to R2m", "Over R2m"):
         score += 2

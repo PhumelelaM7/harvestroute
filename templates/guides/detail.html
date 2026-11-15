@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load static seo %}
+{% block title %}{{ guide.seo_title }} | HarvestRoute{% endblock %}
+{% block description %}{{ guide.description }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ guide.title }}{% endblock %}
+{% block og_description %}{{ guide.description }}{% endblock %}
+{% block og_image %}{% absolute_static guide.image %}{% endblock %}
+{% block jsonld %}{% article_jsonld guide %}{% endblock %}
+
+{% block content %}
+<article class="guide" aria-labelledby="guide-title">
+  <header class="page-hero guide-hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap narrow page-hero-inner left">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="{% url 'landing' %}">Home</a> <span aria-hidden="true">›</span>
+        <a href="{% url 'guides_hub' %}">Guides</a> <span aria-hidden="true">›</span>
+        <span aria-current="page">{{ guide.category }}</span>
+      </nav>
+      <p class="eyebrow">{{ guide.category }} · UK to South Africa</p>
+      <h1 id="guide-title">{{ guide.title }}</h1>
+      <p class="subline">{{ guide.summary }}</p>
+      <p class="byline">By HarvestRoute · Updated <time datetime="{{ guide.updated|date:'Y-m-d' }}">{{ guide.updated|date:"j F Y" }}</time> · {{ guide.read_time }}</p>
+    </div>
+  </header>
+
+  <div class="wrap narrow">
+    <figure class="guide-figure">
+      <img src="{% static guide.image %}" alt="{{ guide.image_alt }}" width="{{ guide.image_w }}" height="{{ guide.image_h }}" fetchpriority="high" decoding="async" />
+      <figcaption>Photo: Wikimedia Commons, see <a href="{% url 'credits' %}">photo credits</a>.</figcaption>
+    </figure>
+
+    <div class="prose">
+      {% include body_template %}
+    </div>
+
+    {% include "guides/_finance_cta.html" with cta_title="Need finance for this machine?" cta_id="end" cta_query=finance_query %}
+
+    <section class="next-read" aria-labelledby="next-read-title">
+      <h2 id="next-read-title">Next read</h2>
+      <div class="guide-grid">
+        {% for g in next_guides %}
+          {% include "guides/_guide_card.html" %}
+        {% endfor %}
+        <article class="card guide-card guide-card-plain">
+          <div class="guide-card-body">
+            <p class="guide-kicker">Tool</p>
+            <h3><a href="{% url 'finance' %}#calc-box">Monthly repayment calculator</a></h3>
+            <p>See what a machine could cost per month over 24 to 72 months before you speak to a broker.</p>
+            <a class="feature-link" href="{% url 'finance' %}#calc-box">Open the calculator <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      </div>
+      <p class="notice"><a href="{% url 'guides_hub' %}">← Back to all guides</a></p>
+    </section>
+  </div>
+</article>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'core/import_guide.js' %}"></script>
+{% endblock %}

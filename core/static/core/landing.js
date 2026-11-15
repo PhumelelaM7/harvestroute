@@ -3,7 +3,7 @@
   const input = document.getElementById("hero-q");
   if (!input) return;
   const full = input.getAttribute("placeholder");
-  const short = "e.g. 45hp compact tractor under R400k";
+  const short = "e.g. used TLB from the UK";
   const mq = window.matchMedia("(max-width: 720px)");
   function apply() { input.setAttribute("placeholder", mq.matches ? short : full); }
   apply();

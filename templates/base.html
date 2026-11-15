@@ -1,0 +1,71 @@
+{% load static seo %}<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}HarvestRoute{% endblock %}</title>
+  <meta name="description" content="{% block description %}Practical guides for South African buyers sourcing used farm machinery and construction plant from the UK, plus equipment finance introductions.{% endblock %}" />
+  {% block robots %}{% endblock %}
+  <link rel="canonical" href="{% block canonical %}{% canonical_url %}{% endblock %}" />
+  <meta name="theme-color" content="#0a0f24" />
+  <meta property="og:site_name" content="{{ SITE_NAME }}" />
+  <meta property="og:locale" content="en_ZA" />
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}" />
+  <meta property="og:title" content="{% block og_title %}{{ SITE_NAME }}{% endblock %}" />
+  <meta property="og:description" content="{% block og_description %}Practical guides for South African buyers sourcing used farm machinery and construction plant from the UK.{% endblock %}" />
+  <meta property="og:url" content="{% canonical_url %}" />
+  <meta property="og:image" content="{% block og_image %}{% absolute_static 'core/img/tractors-silage-field.webp' %}{% endblock %}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="{% static 'core/landing.css' %}" />
+  <link rel="stylesheet" href="{% static 'core/site.css' %}" />
+  {% organization_jsonld %}
+  {% block jsonld %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{% url 'landing' %}" aria-label="HarvestRoute home">
+        <span class="brand-icon" aria-hidden="true">HR</span>
+        <span class="brand-name">HarvestRoute</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="{% url 'guides_hub' %}">Guides</a></li>
+          <li><a href="{% url 'guide_detail' 'importing-tractors-uk-to-south-africa' %}">Tractors</a></li>
+          <li><a href="{% url 'guide_detail' 'importing-construction-machinery-uk-to-south-africa' %}">Construction plant</a></li>
+          <li><a class="nav-cta" href="{% url 'finance' %}">Request finance</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-about">
+        <a class="brand" href="{% url 'landing' %}" aria-label="HarvestRoute home">
+          <span class="brand-icon" aria-hidden="true">HR</span>
+          <span class="brand-name">HarvestRoute</span>
+        </a>
+        <p><strong>Guides are general information, not financial, legal or tax advice.</strong></p>
+        <p>HarvestRoute is an independent machinery information publisher and lead introducer, not a registered credit provider or financial services provider. Finance enquiries are only shared with a third-party broker or lender with your consent under POPIA (Protection of Personal Information Act), and you can opt out of marketing at any time.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="{% url 'guides_hub' %}">All guides</a>
+        <a href="{% url 'guide_detail' 'importing-tractors-uk-to-south-africa' %}">Importing a tractor from the UK</a>
+        <a href="{% url 'guide_detail' 'importing-construction-machinery-uk-to-south-africa' %}">Importing construction machinery from the UK</a>
+        <a href="{% url 'finance' %}">Request finance</a>
+        <a href="{% url 'buyers_pack' %}">Free Buyer's Pack</a>
+        <a href="{% url 'credits' %}">Photo credits</a>
+      </nav>
+    </div>
+    <div class="wrap footer-base">Times shown in SAST (Africa/Johannesburg, UTC+2) · Photos from Wikimedia Commons, see <a href="{% url 'credits' %}">photo credits</a></div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

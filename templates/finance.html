@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Request equipment finance for farm or plant machinery | HarvestRoute{% endblock %}
+{% block description %}Estimate your monthly repayment and send a 60-second equipment finance enquiry for a tractor, TLB, excavator or other machine, including machines imported from the UK. Shared with a broker only with your consent.{% endblock %}
+{% block og_title %}Request equipment finance | HarvestRoute{% endblock %}
+{% block og_description %}Monthly repayment calculator and a 60-second finance enquiry for farm and construction machinery in South Africa.{% endblock %}
+
+{% block content %}
+<section class="page-hero" aria-labelledby="finance-title">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap page-hero-inner">
+    <p class="eyebrow">Equipment finance</p>
+    <h1 id="finance-title">Request equipment finance</h1>
+    <p class="subline">Tell us what machine you are buying and your approximate budget. With your consent, we pass your enquiry to an independent South African equipment finance broker.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="wrap form-layout">
+    <div class="card calc-card" id="calc-box">
+      <h2 class="card-title">Estimate your monthly repayment</h2>
+      <div class="calc-fields">
+        <div class="field">
+          <label for="calc-price">Machine price (R)</label>
+          <input type="number" id="calc-price" value="450000" min="0" step="1000" inputmode="numeric" />
+        </div>
+        <div class="field">
+          <label for="calc-deposit">Deposit (%)</label>
+          <input type="number" id="calc-deposit" value="10" min="0" max="90" inputmode="numeric" />
+        </div>
+        <div class="field">
+          <label for="calc-rate">Interest rate (% per year)</label>
+          <input type="number" id="calc-rate" value="12" min="0" step="0.25" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="calc-term">Term</label>
+          <select id="calc-term">
+            <option value="24">24 months</option>
+            <option value="36">36 months</option>
+            <option value="48">48 months</option>
+            <option value="60" selected>60 months</option>
+            <option value="72">72 months</option>
+          </select>
+        </div>
+      </div>
+      <p id="calc-result" class="calc-result" aria-live="polite"></p>
+      <p class="fine">Example estimate only. Your actual rate depends on the lender and your credit profile.</p>
+      <p class="fine">Importing from the UK? Work out the import VAT in the <a href="{% url 'guide_detail' 'importing-tractors-uk-to-south-africa' %}#import-vat">tractor guide</a> or the <a href="{% url 'guide_detail' 'importing-construction-machinery-uk-to-south-africa' %}#import-vat">construction plant guide</a>.</p>
+    </div>
+
+    <div class="card form-card">
+      <h2 class="card-title">Step 1: your enquiry <span class="fine">(about 60 seconds)</span></h2>
+      <p class="fine">We never ask for your ID number or bank statements on this website.</p>
+      <form id="finance-step1-form" onsubmit="submitStep1(event)">
+        <input type="hidden" id="fin-source" value="{{ prefill_source }}" />
+        <div class="form-grid">
+          <div class="field">
+            <label for="fin-name">Full name and farm or company name *</label>
+            <input type="text" id="fin-name" required autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="fin-mobile">SA mobile number *</label>
+            <input type="tel" id="fin-mobile" required autocomplete="tel" placeholder="e.g. 082 555 0199" />
+          </div>
+          <div class="field">
+            <label for="fin-email">Email address *</label>
+            <input type="email" id="fin-email" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="fin-province">Province *</label>
+            <select id="fin-province" required>
+              {% for p in provinces %}<option value="{{ p }}">{{ p }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label for="fin-equipment">Equipment category *</label>
+            <select id="fin-equipment" required>
+              <option value="Tractor"{% if prefill_equipment == "Tractor" %} selected{% endif %}>Tractor</option>
+              <option value="TLB / Earthmoving"{% if prefill_equipment == "TLB / Earthmoving" %} selected{% endif %}>TLB, excavator or loader (earthmoving)</option>
+              <option value="Combine / Harvester"{% if prefill_equipment == "Combine / Harvester" %} selected{% endif %}>Combine / harvester</option>
+              <option value="Implements &amp; Sprayers"{% if prefill_equipment == "Implements & Sprayers" %} selected{% endif %}>Implements &amp; sprayers</option>
+              <option value="Agro-Processing"{% if prefill_equipment == "Agro-Processing" %} selected{% endif %}>Agro-processing line / mill</option>
+              <option value="Truck / Trailer"{% if prefill_equipment == "Truck / Trailer" %} selected{% endif %}>Commercial truck / agri trailer</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fin-origin">Where is the machine coming from? *</label>
+            <select id="fin-origin" required>
+              <option value="Imported from UK"{% if prefill_origin == "Imported from UK" %} selected{% endif %}>Imported from the UK</option>
+              <option value="Used in SA"{% if prefill_origin == "Used in SA" %} selected{% endif %}>Used, already in SA (dealer or private)</option>
+              <option value="New in SA"{% if prefill_origin == "New in SA" %} selected{% endif %}>New, from an SA dealer</option>
+              <option value="Not sure yet"{% if prefill_origin == "Not sure yet" %} selected{% endif %}>Not sure yet, comparing options</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fin-price">Estimated price band (excl. VAT) *</label>
+            <select id="fin-price" required>
+              <option value="Under R250k">Under R250k</option>
+              <option value="R250k to R750k" selected>R250k to R750k</option>
+              <option value="R750k to R2m">R750k to R2m</option>
+              <option value="Over R2m">Over R2m</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fin-timeline">When do you plan to buy? *</label>
+            <select id="fin-timeline" required>
+              <option value="Within 1 month">Within 1 month</option>
+              <option value="1 to 3 months" selected>1 to 3 months</option>
+              <option value="3 to 6 months">3 to 6 months</option>
+              <option value="Just researching">Just researching</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fin-entity">Buying as *</label>
+            <select id="fin-entity" required>
+              <option value="Company or CC">Registered company (Pty Ltd) or CC</option>
+              <option value="Trust">Farming or business trust</option>
+              <option value="Sole Proprietor / Individual">Sole proprietor / individual</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fin-details">Make and model, or a link to the listing (optional)</label>
+            <input type="text" id="fin-details" maxlength="255" placeholder="e.g. JCB 3CX or Massey Ferguson 5710" />
+          </div>
+        </div>
+
+        <div class="consent-box">
+          <div class="checkbox-row">
+            <input type="checkbox" id="fin-whatsapp" checked />
+            <label for="fin-whatsapp"><strong>WhatsApp is fine:</strong> the broker may contact me on WhatsApp or by phone about this enquiry.</label>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="fin-consent-share" required />
+            <label for="fin-consent-share"><strong>Required (POPIA consent):</strong> I agree that HarvestRoute may share my contact and enquiry details with a third-party equipment finance broker or lender so they can contact me about financing this machine. *</label>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="fin-consent-marketing" />
+            <label for="fin-consent-marketing"><strong>Optional:</strong> email me HarvestRoute machinery guides and checklists now and then (unsubscribe any time).</label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-generate">Send my enquiry <span aria-hidden="true">→</span></button>
+      </form>
+
+      <div class="step2-box" id="finance-step2-box">
+        <h2 class="card-title">Step 2 (optional): help the broker prioritise your enquiry</h2>
+        <p class="fine">Your reference is <strong id="step1-ref"></strong>. Brokers can respond faster when they know your trading history and deposit position.</p>
+        <form id="finance-step2-form" onsubmit="submitStep2(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label for="s2-years">Years trading or farming</label>
+              <select id="s2-years">
+                <option value="5+ years">5+ years</option>
+                <option value="2 to 5 years">2 to 5 years</option>
+                <option value="Under 2 years">Under 2 years / new venture</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="s2-turnover">Approximate annual turnover</label>
+              <select id="s2-turnover">
+                <option value="Over R5m">Over R5m per year</option>
+                <option value="R1m to R5m">R1m to R5m per year</option>
+                <option value="Under R1m">Under R1m per year</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="s2-deposit">Deposit available?</label>
+              <select id="s2-deposit">
+                <option value="Yes">Yes, deposit ready</option>
+                <option value="Not sure">Not sure / need a low-deposit option</option>
+                <option value="No">No deposit available</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="s2-statements">Recent bank statements and financials ready?</label>
+              <select id="s2-statements">
+                <option value="Yes">Yes, ready</option>
+                <option value="Within a week">Can get them within a week</option>
+                <option value="No">Not yet</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label for="s2-quote">Link to the listing or quote details (optional)</label>
+              <input type="text" id="s2-quote" maxlength="255" />
+            </div>
+          </div>
+          <button type="submit" class="btn-generate">Add these details <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight" aria-labelledby="finance-guides-title">
+  <div class="wrap">
+    <h2 id="finance-guides-title" class="list-title">Importing the machine from the UK?</h2>
+    <div class="guide-grid">
+      {% for g in guides_for_finance %}{% include "guides/_guide_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'core/calculator.js' %}"></script>
+  <script src="{% static 'core/leads.js' %}"></script>
+{% endblock %}

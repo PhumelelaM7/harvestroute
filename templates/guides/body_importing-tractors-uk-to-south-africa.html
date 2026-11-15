@@ -1,0 +1,98 @@
+{% load static %}
+{% comment %}
+  DRAFT CONTENT: Xola or a licensed clearing agent must verify this guide before it is promoted
+  (permit steps, plant health / cleaning documents, the certificate window, duty and registration).
+  Facts are taken from the official pages listed in "Sources" at the bottom.
+{% endcomment %}
+<div class="callout callout-warning">
+  <h2 class="callout-title">General guide, not legal or tax advice</h2>
+  <p>This is a plain-English overview to help you plan. Rules, permits and rates change. Always confirm every step with a <strong>licensed clearing agent</strong>, <strong>ITAC</strong> and <strong>SARS</strong> before you pay for or ship a machine.</p>
+</div>
+
+<p class="lead-para">The UK has a deep market for used tractors, from compact 20 to 60 hp machines for smallholdings, vineyards and orchards up to larger farm tractors. Buying one there and shipping it to Durban can make sense, but only if the paperwork is done in the right order. Here is the order that keeps the machine from getting stuck on the quay.</p>
+
+<nav class="toc" aria-label="On this page">
+  <h2 class="toc-title">On this page</h2>
+  <ol>
+    <li><a href="#buy-uk">Buy and export from the UK</a></li>
+    <li><a href="#permits">SARS registration and the ITAC permit</a></li>
+    <li><a href="#cleaning">Cleaning and plant health</a></li>
+    <li><a href="#shipping">Shipping to Durban</a></li>
+    <li><a href="#import-vat">Customs clearance and import VAT</a></li>
+    <li><a href="#registration">Registration for road use</a></li>
+    <li><a href="#checklist">Your import checklist</a></li>
+  </ol>
+</nav>
+
+<h2 id="buy-uk">Step 1: Buy and export from the UK</h2>
+<ul>
+  <li>Get the seller's <strong>invoice and proof of ownership</strong>, plus clear photos of the hour meter and the serial or VIN plate.</li>
+  <li>Have the tractor inspected, or at least get a detailed video walk-around with a cold start, before you pay the balance.</li>
+  <li>Don't pay the full balance or book shipping until the <strong>ITAC permit</strong> in Step 2 is granted.</li>
+  <li>A <strong>UK freight forwarder</strong> normally handles the UK export declaration and the RoRo or container booking to Durban. Ask them exactly which documents they need from you.</li>
+</ul>
+
+<h2 id="permits">Step 2: SARS importer registration and the ITAC permit (before shipping)</h2>
+<ul>
+  <li>The importing person or business must be <strong>registered with SARS Customs as an importer</strong>.</li>
+  <li>South Africa controls the import of <strong>all used or second-hand goods</strong>, so you need an <strong>ITAC import permit</strong> (form IE461 for commercial imports; first-time applicants also complete form IE230) <em>before</em> the machine ships. ITAC can refuse a permit or ask for more documents, so don't treat it as a formality.</li>
+  <li>Ask your clearing agent to confirm the <strong>SARS tariff heading</strong> for the exact machine. The tariff heading decides the customs duty, so never assume a tractor is duty-free.</li>
+</ul>
+
+<h2 id="cleaning">Step 3: Cleaning and plant health</h2>
+<p>Soil is a prohibited import in South Africa, and used farm machinery is a common way for soil, seeds and pests to travel. The tractor must be <strong>thoroughly steam-cleaned</strong>: tyres, chassis, radiator, cab floor and any implements. The Department of Agriculture's plant health rules (Agricultural Pests Act and its import regulations) can apply, and inspectors at the port can inspect the machine and reject or order treatment of a dirty one.</p>
+<p>Your forwarder and clearing agent will tell you which cleaning or phytosanitary documents are needed and how close to the sailing date they must be issued. Time the cleaning around the vessel date.</p>
+{% comment %} XOLA TO CONFIRM: the default 14-day window comes from the earlier C2 draft and is not confirmed by an official source. {% endcomment %}
+<div class="import-tool" id="phyto-countdown-tool">
+  <h3 class="tool-title">Certificate window check</h3>
+  <div class="calc-fields calc-fields-3">
+    <div class="field">
+      <label for="phyto-issue-date">Certificate issue date</label>
+      <input type="date" id="phyto-issue-date" />
+    </div>
+    <div class="field">
+      <label for="phyto-ship-date">Planned shipping date</label>
+      <input type="date" id="phyto-ship-date" />
+    </div>
+    <div class="field">
+      <label for="phyto-max-days">Days allowed (ask your agent)</label>
+      <input type="number" id="phyto-max-days" value="14" min="1" max="90" inputmode="numeric" />
+    </div>
+  </div>
+  <p id="phyto-result" class="import-tool-result" aria-live="polite">Enter both dates to check the window.</p>
+</div>
+
+<h2 id="shipping">Step 4: Shipping to Durban</h2>
+<figure class="inline-figure">
+  <img src="{% static 'core/img/durban-container-port.webp' %}" alt="Container cranes and stacked shipping containers at the Port of Durban" width="1200" height="759" loading="lazy" decoding="async" />
+  <figcaption>Durban is South Africa's main container port. Photo: Christophe Badoux, CC BY-SA 3.0 (<a href="{% url 'credits' %}">credits</a>).</figcaption>
+</figure>
+<p>Tractors usually travel either <strong>RoRo</strong> (roll-on, roll-off: driven onto the vessel) or in a <strong>container</strong> (compact tractors often fit; larger ones may need a flat-rack). Your forwarder issues the <strong>bill of lading</strong>. Make sure you also have the commercial invoice, packing list and marine insurance, and send copies to your SA clearing agent as soon as the machine sails.</p>
+
+<h2 id="import-vat">Step 5: SARS customs clearance and import VAT</h2>
+<p>A licensed clearing agent lodges the customs declaration, presents the ITAC permit and other documents, and tells you what to pay. Even when the duty is 0%, <strong>15% import VAT</strong> is payable on the Added Tax Value.</p>
+{% include "guides/_vat_tool.html" %}
+<p>Arrange collection or transport from the port quickly once the machine is released, because port storage charges add up.</p>
+
+{% include "guides/_finance_cta.html" with cta_title="Planning the budget for an imported tractor?" cta_id="mid" cta_query=finance_query %}
+
+<h2 id="registration">Step 6: Registration for road use (where relevant)</h2>
+<p>If the tractor will be driven on public roads, it needs to be registered and licensed on <strong>NATIS</strong> at your local registering authority. For an imported vehicle the registering authority asks for proof of customs clearance and a <strong>Letter of Authority from the NRCS</strong> (the government lists tractors and harvesters as special vehicles that need one). A tractor that never leaves the farm may not need this, but check with your registering authority.</p>
+
+<h2 id="checklist">Your import checklist</h2>
+<p>Tick items off as you go. Your ticks are saved in this browser, so you can come back later.</p>
+{% include "guides/_checklist.html" %}
+
+<div class="callout callout-legal">
+  <h2 class="callout-title">Sources</h2>
+  <p class="small">General information only, not legal or tax advice. Confirm permits, tariff headings, duty, VAT and plant health rules with a licensed clearing agent, ITAC and SARS before buying or shipping.</p>
+  <ul class="sources">
+    <li><a href="https://itac.org.za/import-control/" target="_blank" rel="noopener">ITAC: Import control (all used or second-hand goods need a permit)</a></li>
+    <li><a href="https://itac.org.za/import-control/application-forms/" target="_blank" rel="noopener">ITAC: Application forms (IE230, IE461)</a></li>
+    <li><a href="https://www.gov.za/services/import/import-permit-general-goods" target="_blank" rel="noopener">SA Government: Import permit for general goods</a></li>
+    <li><a href="https://www.sars.gov.za/faq/faq-how-is-vat-calculated-on-imported-goods/" target="_blank" rel="noopener">SARS: How is VAT calculated on imported goods?</a></li>
+    <li><a href="https://www.nda.gov.za/index.php/publication/349-legislation-and-regulations" target="_blank" rel="noopener">Department of Agriculture: Plant health legislation and regulations</a></li>
+    <li><a href="https://www.gov.za/services/register-motor-vehicle/letter-authority-respect-motor-vehicle" target="_blank" rel="noopener">SA Government: NRCS Letter of Authority for imported vehicles</a></li>
+    <li><a href="https://www.sanews.gov.za/south-africa-world/travellers-urged-comply-biosecurity-import-requirements" target="_blank" rel="noopener">SAnews (Department of Agriculture): soil and growth medium are prohibited imports</a></li>
+  </ul>
+</div>

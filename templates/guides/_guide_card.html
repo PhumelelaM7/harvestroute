@@ -1,0 +1,11 @@
+{% load static %}<article class="card guide-card">
+  <a class="guide-card-media" href="{% url 'guide_detail' g.slug %}" tabindex="-1" aria-hidden="true">
+    <img src="{% static g.image %}" alt="" width="{{ g.image_w }}" height="{{ g.image_h }}" loading="lazy" decoding="async" />
+  </a>
+  <div class="guide-card-body">
+    <p class="guide-kicker">{{ g.category }} · {{ g.read_time }}</p>
+    <h3><a href="{% url 'guide_detail' g.slug %}">{{ g.title }}</a></h3>
+    <p>{{ g.summary }}</p>
+    <a class="feature-link" href="{% url 'guide_detail' g.slug %}">Read the guide <span aria-hidden="true">→</span></a>
+  </div>
+</article>

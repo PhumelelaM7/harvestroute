@@ -1,0 +1,22 @@
+<div class="callout callout-formula">
+  <h3 class="callout-title">Import VAT formula (SARS)</h3>
+  <p><code>Import VAT = 15% × (customs value + 10% of customs value + customs duty)</code></p>
+  <p class="small">The 10% is a calculation uplift that SARS uses in place of transport and insurance costs. It is not a separate fee. Goods that originate in and come from Botswana, Lesotho, Namibia or Eswatini don't get the uplift, but that doesn't apply to machines shipped from the UK. If you are VAT-registered, you may be able to claim the import VAT back as input tax: ask your accountant.</p>
+</div>
+
+<div class="import-tool" id="import-vat-tool">
+  <h3 class="tool-title">Import VAT estimate</h3>
+  <div class="calc-fields">
+    <div class="field">
+      <label for="ivat-value">Customs value (R)</label>
+      <input type="number" id="ivat-value" value="{{ guide.vat_default_value }}" min="0" step="1000" inputmode="numeric" />
+    </div>
+    <div class="field">
+      <label for="ivat-duty">Customs duty (%)</label>
+      <input type="number" id="ivat-duty" value="0" min="0" max="100" step="0.5" inputmode="decimal" />
+    </div>
+  </div>
+  <p class="fine">Duty starts at 0%. The SARS tariff heading for your exact machine decides the real duty rate, so ask your clearing agent to confirm it.</p>
+  <div id="ivat-result" class="import-tool-result" aria-live="polite"><noscript>Turn on JavaScript to use the calculator.</noscript></div>
+  <p class="fine"><em>Indicative estimate only. It leaves out shipping, insurance, port, storage and clearing agent costs, and it is not tax advice.</em></p>
+</div>

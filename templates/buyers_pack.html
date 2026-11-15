@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Free Buyer's Pack for UK machinery imports | HarvestRoute{% endblock %}
+{% block description %}Join the list for HarvestRoute's free printable Buyer's Pack: checklists for inspecting a used tractor or TLB and planning the landed cost of a UK import.{% endblock %}
+{% block og_title %}Free Buyer's Pack | HarvestRoute{% endblock %}
+
+{% block content %}
+{% comment %}
+  XOLA / TONY: the Buyer's Pack PDF and the email that sends it are not built yet.
+  The copy below promises only that we'll email it when it's ready. Update this page
+  (and the success message in core/static/core/leads.js) once the pack exists.
+{% endcomment %}
+<section class="page-hero" aria-labelledby="bp-title">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap page-hero-inner">
+    <p class="eyebrow">Free Buyer's Pack</p>
+    <h1 id="bp-title">A printable pack for buying a used machine from the UK</h1>
+    <p class="subline">We're putting together printable checklists to take with you when you inspect a machine and plan an import. Join the list and we'll email the pack as soon as it's ready.</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="wrap form-layout">
+    <div class="card">
+      <img class="card-photo" src="{% static 'core/img/uk-farm-machinery-auction.webp' %}" alt="Buyers gathered around used farm machinery at a farm machinery auction" width="1200" height="900" loading="lazy" decoding="async" />
+      <h2 class="card-title">What the pack will cover</h2>
+      <ul class="plain-list">
+        <li><strong>Inspection sheet</strong> for a used tractor, TLB or excavator: what to look at and photograph before you pay.</li>
+        <li><strong>Paperwork checklist</strong> for a UK import: invoice, proof of ownership, ITAC permit, shipping documents.</li>
+        <li><strong>Landed-cost worksheet</strong>: machine price, shipping, clearing, duty and import VAT in one place.</li>
+      </ul>
+      <p class="fine">Need it now? The <a href="{% url 'guides_hub' %}">import guides</a> already include checklists you can tick off online.</p>
+    </div>
+
+    <div class="card form-card">
+      <form id="buyers-pack-form" onsubmit="submitBuyersPack(event)">
+        <h2 class="card-title">Email me the Buyer's Pack</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="bp-name">First name *</label>
+            <input type="text" id="bp-name" required autocomplete="given-name" />
+          </div>
+          <div class="field">
+            <label for="bp-email">Email address *</label>
+            <input type="email" id="bp-email" required autocomplete="email" />
+          </div>
+          <div class="field field-full">
+            <label for="bp-interest">Main machinery interest</label>
+            <select id="bp-interest">
+              <option value="UK Used Tractor Imports">UK used tractor imports</option>
+              <option value="TLBs &amp; Earthmoving">TLBs, excavators &amp; earthmoving</option>
+              <option value="Tractors (75–150 hp)">Tractors (75–150 hp)</option>
+              <option value="Agro-Processing Equipment">Agro-processing equipment</option>
+            </select>
+          </div>
+        </div>
+        <div class="consent-box">
+          <div class="checkbox-row">
+            <input type="checkbox" id="bp-consent" required />
+            <label for="bp-consent">I agree to receive the HarvestRoute Buyer's Pack and occasional machinery guides by email. I can unsubscribe at any time. *</label>
+          </div>
+        </div>
+        <button type="submit" class="btn-generate">Join the list <span aria-hidden="true">→</span></button>
+        <div id="bp-success-msg" class="form-message is-success" style="display:none;"></div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'core/leads.js' %}"></script>
+{% endblock %}

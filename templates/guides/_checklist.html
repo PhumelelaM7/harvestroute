@@ -1,0 +1,16 @@
+<div class="import-tool checklist" data-checklist-key="{{ guide.checklist_key }}">
+  <div class="checklist-progress" aria-hidden="true"><div class="checklist-progress-bar"></div></div>
+  <p class="import-tool-result checklist-status" aria-live="polite"></p>
+  {% for stage, items in guide.checklist %}
+    <h3 class="checklist-stage">{{ stage }}</h3>
+    <ul class="checklist-items">
+      {% for item_id, text in items %}
+        <li class="checklist-row">
+          <input type="checkbox" id="chk-{{ item_id }}" data-item="{{ item_id }}" />
+          <label for="chk-{{ item_id }}">{{ text }}</label>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+  <button type="button" class="btn-ghost btn-ghost-sm checklist-reset">Clear all ticks</button>
+</div>

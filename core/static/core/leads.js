@@ -1,6 +1,6 @@
 // HarvestRoute: real lead capture (Request Finance steps 1 & 2, Buyer's Pack).
-// Sends JSON to Django with the CSRF token, shows friendly validation messages,
-// and keeps the "Saved Leads (Demo)" table in sync for this browser.
+// Sends JSON to Django with the CSRF token and shows friendly validation messages.
+// Used on /finance/ and /buyers-pack/. Staff see leads in the Django admin.
 
 (function () {
   "use strict";
@@ -199,7 +199,7 @@
       machine_details: val("fin-details"),
       consent_share: checked("fin-consent-share"),
       consent_marketing: checked("fin-consent-marketing"),
-      source: val("fin-source") || "direct_nav_tab",
+      source: val("fin-source") || "finance_page",
       website: val("fin-website"),
     };
 
@@ -217,19 +217,11 @@
       return;
     }
 
-    // Mirror into this browser's demo table
-    if (typeof getLeads === "function" && typeof saveLeads === "function") {
-      const leads = getLeads();
-      leads.unshift(result.lead);
-      saveLeads(leads);
-    }
-    activeLeadId = result.lead_ref;
-
     formMessage(form, `Thanks! Your enquiry was saved (reference ${result.lead_ref}).`, "is-success");
     const step2Box = document.getElementById("finance-step2-box");
     step2Box.classList.add("active");
-    document.getElementById("step1-grade-preview").innerHTML =
-      `Ref <strong>${result.lead_ref}</strong> · Initial Grade: <span class="grade-badge grade-${result.grade}">${result.grade}</span>`;
+    const ref = document.getElementById("step1-ref");
+    if (ref) ref.textContent = result.lead_ref;
     step2Box.scrollIntoView({ behavior: "smooth" });
   }
 
@@ -261,14 +253,8 @@
       applyErrors(form, result.errors, STEP2_FIELDS);
       return;
     }
-    if (typeof getLeads === "function" && typeof saveLeads === "function") {
-      const leads = getLeads();
-      const idx = leads.findIndex(l => l.id === result.lead_ref);
-      if (idx !== -1) leads[idx] = result.lead;
-      else leads.unshift(result.lead);
-      saveLeads(leads);
-    }
-    switchTab("leads");
+    formMessage(form, `Thank you. Your extra details were added to enquiry ${result.lead_ref}. A broker will be in touch using the contact details you gave.`, "is-success");
+    form.querySelectorAll("select, input, button").forEach(el => { el.disabled = true; });
   }
 
   // ---- Free Buyer's Pack --------------------------------------------------
@@ -310,12 +296,12 @@
     msg.textContent = "";
     const strong = document.createElement("strong");
     strong.textContent = result.email;
-    msg.append(`✅ Thanks! Your request for the 2026 SA Buyer's Pack (${result.interest}) is saved and will be sent to `, strong,
-      ". In the meantime, see Guide D2 (Finance Checklist) or Guide A2 (50-Point Tractor Inspection) in the Articles tab.");
+    msg.append("Thanks! You're on the list. We'll email the Buyer's Pack to ", strong,
+      " as soon as it's ready. In the meantime, our UK import guides are on the Guides page.");
     form.reset();
   }
 
-  // Expose for the inline onsubmit="..." handlers in index.html
+  // Expose for the inline onsubmit="..." handlers in finance.html and buyers_pack.html
   window.submitStep1 = submitStep1;
   window.submitStep2 = submitStep2;
   window.submitBuyersPack = submitBuyersPack;

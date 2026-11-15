@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Photo credits | HarvestRoute{% endblock %}
+{% block description %}Credits and licences for the photos used on HarvestRoute.{% endblock %}
+
+{% block content %}
+<section class="page-hero" aria-labelledby="credits-title">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap page-hero-inner">
+    <h1 id="credits-title">Photo credits</h1>
+    <p class="subline">All photos come from Wikimedia Commons under the free licences shown. Each one was resized and converted to WebP for this website.</p>
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="wrap">
+    <ul class="credits-grid">
+      {% for c in credits %}
+      <li class="card credit-card">
+        <img src="{% static c.file %}" alt="{{ c.alt }}" width="1200" height="800" loading="lazy" decoding="async" />
+        <p><strong>{{ c.title }}</strong></p>
+        <p>By {{ c.author }} · <a href="{{ c.license_url }}" target="_blank" rel="noopener license">{{ c.license }}</a> · <a href="{{ c.source }}" target="_blank" rel="noopener">source</a></p>
+        <p class="fine">Changes: resized, converted to WebP.</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}
