@@ -1,9 +1,14 @@
 import json
+import smtplib
+from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
+from django.core import mail
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils.html import escape
+
+from harvestroute.settings import email_backend
 
 from .guides import CONSTRUCTION_SLUG, GUIDES, INSPECTION_SLUG, TRACTOR_SLUG
 from .models import BuyersPackSignup, FinanceLead
@@ -202,3 +207,144 @@ class LeadApiTests(TestCase):
         get_user_model().objects.create_user("staff", password="x-test-pass-123", is_staff=True)
         self.client.login(username="staff", password="x-test-pass-123")
         self.assertEqual(self.client.get(reverse("leads_api")).status_code, 200)
+
+
+ALERT_TO = ["owner@example.com", "desk@example.com"]
+VISITOR_EMAIL = "visitor.secret@example.com"
+VISITOR_MOBILE = "082 555 0199"
+FROM_EMAIL = "mailbox@example.co.za"
+
+
+@override_settings(
+    STORAGES=PLAIN_STATIC,
+    SITE_URL=SITE,
+    LEAD_ALERT_TO=ALERT_TO,
+    DEFAULT_FROM_EMAIL=FROM_EMAIL,
+)
+class LeadAlertEmailTests(TestCase):
+    def setUp(self):
+        from django.test import Client
+        self.client = Client(enforce_csrf_checks=True)
+
+    def _csrf(self, page="finance"):
+        self.client.get(reverse(page))
+        return self.client.cookies["csrftoken"].value
+
+    def _finance_payload(self):
+        return {
+            "name": "Test Farmer",
+            "mobile": VISITOR_MOBILE,
+            "email": VISITOR_EMAIL,
+            "province": "Gauteng",
+            "equipment_type": "TLB / Earthmoving",
+            "origin": "Imported from UK",
+            "price_band": "R750k to R2m",
+            "timeline": "1 to 3 months",
+            "entity_type": "Company or CC",
+            "consent_share": True,
+            "source": "guide_c3",
+        }
+
+    def _post_json(self, url_name, payload, token):
+        return self.client.post(
+            reverse(url_name),
+            json.dumps(payload),
+            content_type="application/json",
+            HTTP_X_CSRFTOKEN=token,
+        )
+
+    def _assert_alert_omits_visitor_contact(self, message):
+        text = message.subject + "\n" + message.body
+        self.assertNotIn(VISITOR_EMAIL, text)
+        self.assertNotIn(VISITOR_MOBILE, text)
+        self.assertNotIn("0825550199", text)
+
+    def test_new_finance_lead_queues_one_alert(self):
+        response = self._post_json("create_lead_api", self._finance_payload(), self._csrf())
+        self.assertEqual(response.status_code, 201, response.content)
+        self.assertEqual(len(mail.outbox), 1)
+        message = mail.outbox[0]
+        lead = FinanceLead.objects.get()
+        self.assertEqual(message.to, ALERT_TO)
+        self.assertEqual(message.from_email, FROM_EMAIL)
+        self.assertIn(lead.lead_ref, message.subject)
+        self.assertIn("Name: Test Farmer", message.body)
+        self.assertIn("Equipment: TLB / Earthmoving", message.body)
+        self.assertIn("Province: Gauteng", message.body)
+        self.assertIn("Price band: R750k to R2m", message.body)
+        self.assertIn("Timeline: 1 to 3 months", message.body)
+        self.assertIn(f"{SITE}/admin/core/financelead/{lead.pk}/change/", message.body)
+        self._assert_alert_omits_visitor_contact(message)
+
+    def test_step2_update_does_not_send_another_alert(self):
+        token = self._csrf()
+        created = self._post_json("create_lead_api", self._finance_payload(), token)
+        self.assertEqual(created.status_code, 201, created.content)
+        updated = self._post_json("lead_step2_api", {
+            "years_trading": "5+ years",
+            "turnover_band": "R1m to R5m",
+            "deposit_available": "Yes",
+            "statements_ready": "Yes",
+        }, token)
+        self.assertEqual(updated.status_code, 200, updated.content)
+        self.assertTrue(FinanceLead.objects.get().step2_completed)
+        self.assertEqual(len(mail.outbox), 1)
+
+    @override_settings(LEAD_ALERT_TO=[])
+    def test_no_alert_when_recipient_unset(self):
+        response = self._post_json("create_lead_api", self._finance_payload(), self._csrf())
+        self.assertEqual(response.status_code, 201, response.content)
+        self.assertEqual(FinanceLead.objects.count(), 1)
+        signup = self._post_json("buyers_pack_api", {
+            "name": "Thabo",
+            "email": VISITOR_EMAIL,
+            "interest": "TLBs & Earthmoving",
+            "consent": True,
+        }, self._csrf("buyers_pack"))
+        self.assertEqual(signup.status_code, 201, signup.content)
+        self.assertEqual(BuyersPackSignup.objects.count(), 1)
+        self.assertEqual(mail.outbox, [])
+
+    def test_send_failure_does_not_break_response(self):
+        with patch("core.views.send_mail", side_effect=smtplib.SMTPException("relay denied")):
+            with self.assertLogs("core.views", level="ERROR") as logs:
+                response = self._post_json("create_lead_api", self._finance_payload(), self._csrf())
+        self.assertEqual(response.status_code, 201, response.content)
+        self.assertTrue(response.json()["ok"])
+        lead = FinanceLead.objects.get()
+        self.assertEqual(lead.email, VISITOR_EMAIL)
+        self.assertEqual(lead.mobile, VISITOR_MOBILE)
+        self.assertEqual(mail.outbox, [])
+        logged = "\n".join(logs.output)
+        self.assertIn("Could not send lead alert", logged)
+        self.assertIn(lead.lead_ref, logged)
+        self.assertNotIn(VISITOR_EMAIL, logged)
+        self.assertNotIn(VISITOR_MOBILE, logged)
+
+    def test_buyers_pack_signup_queues_one_alert(self):
+        response = self._post_json("buyers_pack_api", {
+            "name": "Thabo",
+            "email": VISITOR_EMAIL,
+            "interest": "TLBs & Earthmoving",
+            "consent": True,
+        }, self._csrf("buyers_pack"))
+        self.assertEqual(response.status_code, 201, response.content)
+        self.assertEqual(len(mail.outbox), 1)
+        message = mail.outbox[0]
+        signup = BuyersPackSignup.objects.get()
+        self.assertEqual(message.to, ALERT_TO)
+        self.assertEqual(message.from_email, FROM_EMAIL)
+        self.assertEqual(message.subject, "New Buyer's Pack signup")
+        self.assertIn("Name: Thabo", message.body)
+        self.assertIn("Equipment: TLBs & Earthmoving", message.body)
+        self.assertIn(f"{SITE}/admin/core/buyerspacksignup/{signup.pk}/change/", message.body)
+        self._assert_alert_omits_visitor_contact(message)
+
+    def test_console_backend_when_debug_and_no_smtp_host(self):
+        console = "django.core.mail.backends.console.EmailBackend"
+        smtp = "django.core.mail.backends.smtp.EmailBackend"
+        self.assertEqual(email_backend(True, ""), console)
+        self.assertEqual(email_backend(True, "   "), console)
+        self.assertEqual(email_backend(True, None), console)
+        self.assertEqual(email_backend(True, "smtp.example.com"), smtp)
+        self.assertEqual(email_backend(False, ""), smtp)

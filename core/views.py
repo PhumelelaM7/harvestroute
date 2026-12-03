@@ -1,4 +1,5 @@
 import json
+import logging
 import re
 import secrets
 from urllib.parse import urlencode
@@ -6,6 +7,7 @@ from urllib.parse import urlencode
 from django.conf import settings
 from django.contrib.admin.views.decorators import staff_member_required
 from django.core.exceptions import ValidationError
+from django.core.mail import send_mail
 from django.core.validators import validate_email
 from django.db import IntegrityError
 from django.http import Http404, HttpResponse, HttpResponsePermanentRedirect, JsonResponse
@@ -18,6 +20,8 @@ from django.views.decorators.http import require_GET, require_POST
 from .credits import IMAGE_CREDITS
 from .guides import GUIDES, GUIDES_BY_SLUG, LEGACY_ARTICLE_REDIRECTS, other_guides, search_guides
 from .models import Article, BuyersPackSignup, FinanceLead
+
+logger = logging.getLogger(__name__)
 
 CONSENT_TEXT_VERSION = "v1.0-2026-10"
 SESSION_LEAD_KEY = "hr_step1_lead_id"
@@ -227,6 +231,62 @@ def _new_lead_ref():
     return f"HR-{timezone.localdate():%Y}-{secrets.token_hex(3).upper()}"
 
 
+def _admin_change_url(obj):
+    path = reverse(
+        f"admin:{obj._meta.app_label}_{obj._meta.model_name}_change",
+        args=[obj.pk],
+    )
+    return f"{settings.SITE_URL.rstrip('/')}{path}"
+
+
+def _notify_owner(subject, lines, log_ref):
+    """Email the site owner. A failed send is logged and never raised."""
+    recipients = list(settings.LEAD_ALERT_TO)
+    if not recipients:
+        return
+    try:
+        send_mail(subject, "\n".join(lines), settings.DEFAULT_FROM_EMAIL, recipients)
+    except Exception:
+        logger.exception("Could not send lead alert (%s)", log_ref)
+
+
+def _notify_new_finance_lead(lead):
+    # POPIA: name, equipment, province, price band, timeline, and the admin link only.
+    if not settings.LEAD_ALERT_TO:
+        return
+    try:
+        lines = [
+            f"Name: {lead.name}",
+            f"Equipment: {lead.equipment_type}",
+            f"Province: {lead.province}",
+            f"Price band: {lead.price_band}",
+            f"Timeline: {lead.timeline}",
+            "",
+            _admin_change_url(lead),
+        ]
+    except Exception:
+        logger.exception("Could not build finance lead alert (%s)", lead.lead_ref)
+        return
+    _notify_owner(f"New finance enquiry {lead.lead_ref}", lines, lead.lead_ref)
+
+
+def _notify_new_buyers_pack_signup(signup):
+    # POPIA: name, equipment interest, and the admin link only.
+    if not settings.LEAD_ALERT_TO:
+        return
+    try:
+        lines = [
+            f"Name: {signup.name}",
+            f"Equipment: {signup.interest}",
+            "",
+            _admin_change_url(signup),
+        ]
+    except Exception:
+        logger.exception("Could not build Buyer's Pack alert (%s)", signup.pk)
+        return
+    _notify_owner("New Buyer's Pack signup", lines, f"buyers-pack:{signup.pk}")
+
+
 def _lead_payload(lead):
     return {
         "id": lead.lead_ref,
@@ -338,6 +398,7 @@ def create_lead_api(request):
 
     # Remember which lead this browser created so step 2 can only update it.
     request.session[SESSION_LEAD_KEY] = lead.pk
+    _notify_new_finance_lead(lead)
     return JsonResponse({"ok": True, "lead_ref": lead.lead_ref, "grade": lead.grade,
                          "lead": _lead_payload(lead)}, status=201)
 
@@ -411,5 +472,6 @@ def buyers_pack_api(request):
         consent_timestamp=timezone.now(),
         source=_clean_source(data, "buyers_pack_tab"),
     )
+    _notify_new_buyers_pack_signup(signup)
     return JsonResponse({"ok": True, "id": signup.pk, "email": signup.email, "interest": signup.interest},
                         status=201)

@@ -55,8 +55,14 @@ Paths below are the ones registered in `harvestroute/urls.py` and `core/guides.p
 - `DJANGO_SECRET_KEY` is required. If it is empty, startup raises `ImproperlyConfigured`.
 - `DJANGO_DEBUG` is `True` in the example file, for local use. If the variable is unset, settings leave debug off.
 - `DJANGO_ALLOWED_HOSTS` in the example is `127.0.0.1,localhost`. That is also the default when the variable is unset.
-- `DJANGO_SITE_URL` is optional. It is the public site address for canonical links, the sitemap and social tags. If unset, settings use `https://harvestroute.pythonanywhere.com`.
+- `DJANGO_SITE_URL` is optional. It is the public site address for canonical links, the sitemap and social tags. If unset, settings use `https://harvestroute.pythonanywhere.com`. The lead alert's admin link is built from this address.
 - The example file also shows these production HTTPS settings, commented out: `DJANGO_CSRF_TRUSTED_ORIGINS`, `DJANGO_SECURE_SSL_REDIRECT`, `DJANGO_SECURE_HSTS_SECONDS`, `DJANGO_BEHIND_HTTPS_PROXY`.
+- `DJANGO_LEAD_ALERT_TO` is optional. Set one address, or several separated by commas, to email the owner when a visitor submits a new equipment finance enquiry (step 1 only) or a new Buyer's Pack signup. When this variable is unset, no alert is sent and the forms behave as they do today.
+- `DJANGO_EMAIL_HOST`, `DJANGO_EMAIL_PORT`, `DJANGO_EMAIL_HOST_USER`, `DJANGO_EMAIL_HOST_PASSWORD`, `DJANGO_EMAIL_USE_TLS`, and `DJANGO_DEFAULT_FROM_EMAIL` are the SMTP settings for that alert. `DJANGO_EMAIL_PORT` defaults to 25. `DJANGO_EMAIL_USE_TLS` stays off until you set it. `DJANGO_DEFAULT_FROM_EMAIL` defaults to `webmaster@localhost` until you set your own sender address. With `DJANGO_DEBUG=True` and no `DJANGO_EMAIL_HOST`, Django prints the message to the console.
+
+A finance alert includes the visitor's name, equipment, province, price band, and timeline. A Buyer's Pack alert includes the name and equipment interest. Both include a link to that record in `/admin/`, built from `DJANGO_SITE_URL`. Neither message includes the visitor's phone number or email address. A failed send is logged and the visitor still gets the normal form response; the lead stays saved.
+
+Supply your own sender mailbox (`DJANGO_DEFAULT_FROM_EMAIL`, and `DJANGO_EMAIL_HOST_USER` when the server requires a login). Confirm that outbound SMTP is allowed on the host before relying on delivery. `.env.example` lists the variable names only. It does not name an email provider.
 
 ## Guides
 
