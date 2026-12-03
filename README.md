@@ -1,6 +1,6 @@
 # HarvestRoute
 
-HarvestRoute is a Django site for South African buyers of used farm and plant machinery. It has plain-English buying guides for bringing used tractors, excavators, TLBs and loaders from the UK into South Africa through Durban, a repayment calculator, and an equipment finance enquiry form that can be passed to an independent broker with the visitor's consent.
+HarvestRoute is a Django site for South African buyers of used farm and plant machinery. It has plain-English buying guides for bringing used tractors, excavators, TLBs and loaders from the UK into South Africa through Durban, a used-tractor inspection checklist, a repayment calculator, and an equipment finance enquiry form that can be passed to an independent broker with the visitor's consent.
 
 ## Run locally
 
@@ -42,6 +42,7 @@ Paths below are the ones registered in `harvestroute/urls.py` and `core/guides.p
 - `/guides/` list of guides
 - `/guides/importing-tractors-uk-to-south-africa/` used tractor import guide
 - `/guides/importing-construction-machinery-uk-to-south-africa/` construction machinery import guide (excavators, TLBs and loaders)
+- `/guides/used-tractor-inspection-checks/` used tractor inspection checks before you pay
 - `/finance/` repayment calculator and equipment finance enquiry form
 - `/buyers-pack/` Buyer's Pack signup
 - `/credits/` photo credits
@@ -59,4 +60,4 @@ Paths below are the ones registered in `harvestroute/urls.py` and `core/guides.p
 
 ## Guides
 
-The guides are drafts until they are reviewed by Xola and a licensed clearing agent. See the note at the top of `core/guides.py`.
+The guides are drafts until they are reviewed by Xola. The import guides also need a licensed clearing agent. See the note at the top of `core/guides.py`.

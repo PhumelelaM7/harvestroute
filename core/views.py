@@ -94,7 +94,7 @@ def guide_detail(request, slug):
         "next_guides": other_guides(slug),
         "finance_query": urlencode({
             "equipment": guide["finance_equipment"],
-            "origin": "Imported from UK",
+            "origin": guide.get("finance_origin", "Imported from UK"),
             "source": "guide_" + guide["code"].lower(),
         }),
     })
