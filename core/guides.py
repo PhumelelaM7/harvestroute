@@ -7,14 +7,17 @@ and a checklist that is rendered in the HTML and ticked off in the browser
 
 The article bodies live in templates/guides/body_<slug>.html.
 
-NOTE FOR XOLA / CLEARING AGENT: both guides are general drafts written from
-public SARS, ITAC, NRCS and Department of Agriculture pages. They must be
-checked by Xola and a licensed clearing agent before they are promoted.
+NOTE FOR XOLA / CLEARING AGENT: these guides are general drafts. The two
+import guides were written from public SARS, ITAC, NRCS and Department of
+Agriculture pages and must be checked by Xola and a licensed clearing agent
+before they are promoted. The used-tractor inspection guide is a draft taken
+from article A2 and needs a check by Xola before it is promoted.
 """
 from datetime import date
 
 TRACTOR_SLUG = "importing-tractors-uk-to-south-africa"
 CONSTRUCTION_SLUG = "importing-construction-machinery-uk-to-south-africa"
+INSPECTION_SLUG = "used-tractor-inspection-checks"
 
 # Checklist item ids for the tractor guide match the original C2 guide, so
 # visitors keep any ticks saved under "harvestroute_import_checklist_v1".
@@ -80,6 +83,41 @@ CONSTRUCTION_CHECKLIST = [
     ]),
 ]
 
+# Checklist for draft article A2. Item ids are prefixed so they do not clash
+# with the import guides. Ticks are stored under checklist_key below.
+INSPECTION_CHECKLIST = [
+    ("1. Do the recorded hours match the metal?", [
+        ("ut-pedals", "Clutch and brake pedals checked. At 2,500 genuine hours the factory tread or original rubber pad should still have life. Steel corners worn smooth, or new rubber pads on a freshly painted pedal arm, are a warning."),
+        ("ut-drawbar", "Drawbar and hitch pin hole checked for clevis ovaling. A round hole means moderate draft work. A hole worn 8 mm oval means thousands of hours pulling heavy trailed discs or chaser bins."),
+        ("ut-links", "Lower link balls and stabiliser bars checked for heavy slap, welded repairs, or stripped lift-rod threads."),
+        ("ut-seat", "Hour meter cross-checked against seat and steering wear, not only the number on the dash. Digital dashes can be swapped and mechanical cables can break."),
+    ]),
+    ("2. Cold start and crankcase blow-by", [
+        ("ut-cold", "Seller asked to leave the tractor stone cold and not start it that morning. Exhaust manifold and engine block felt cold before the key is turned, so the start is a genuine cold start."),
+        ("ut-smoke", "Exhaust watched on start-up. A brief puff of dark grey can be normal on mechanical injectors. Lingering blue smoke points to oil burning. Thick white eye-stinging smoke on a cold morning points to low compression or injector or coolant trouble."),
+        ("ut-blowby", "Once at operating temperature, crankcase breather or oil filler cap checked for pulsing fumes or oil droplets. Heavy blow-by means cylinder or ring wear."),
+    ]),
+    ("3. Hydraulics and 3-point linkage, tested hot", [
+        ("ut-hot", "Tractor run for at least 20 to 30 minutes so the transmission oil is hot and the backend casing is warm. Cold oil hides worn pump clearances."),
+        ("ut-lift", "A heavy implement (plough, ripper, or a full pallet on forks) raised on the 3-point linkage at low idle. Shudder, groan, or no lift until 1,800 rpm means the hydraulic pump or priority valve needs attention."),
+        ("ut-hold", "With the implement raised, linkage watched for 10 minutes with the engine off, or at idle for hiccuping: it drops an inch and jerks back up from leaking internal lift-cylinder seals."),
+    ]),
+    ("4. PTO (540 / 1,000 rpm) and the power shuttle", [
+        ("ut-pto", "PTO engaged at low revs and listened to for chatter in the PTO clutch pack. With it disengaged, the PTO brake stops the shaft spinning cleanly."),
+        ("ut-spline", "6-spline or 21-spline PTO shaft checked for twisted splines (a sign it was run on a heavy baler, mulcher, or slasher with a seized slip clutch)."),
+        ("ut-shuttle", "Every gear range driven, and the forward/reverse power shuttle tested both cold and hot. Delay, a harsh bang, or creeping in neutral signals clutch-pack calibration or seal wear."),
+    ]),
+    ("5. 4WD front axle, kingpins and loader mounts", [
+        ("ut-jack", "If the tractor has a front-end loader, or you are checking a TLB, the front axle was jacked off the ground before the wheel checks."),
+        ("ut-kingpin", "Each front wheel rocked hard at 12 o'clock and 6 o'clock to check kingpin bushes and wheel bearings."),
+        ("ut-pivot", "Centre axle pivot bush checked for excessive fore-and-aft play, and inner hub oil seals checked for weeping gear oil mixed with field dust."),
+    ]),
+    ("6. Paperwork, serial plates and finance", [
+        ("ut-vin", "VIN or chassis number stamped into the cast iron frame matched to the riveted manufacturer serial plate, the NATIS RC1 registration certificate, and the bank settlement letter."),
+        ("ut-settle", "If buying privately or through a smaller broker: written proof that any prior bank Instalment Sale Agreement has been settled in full, before funds are transferred."),
+    ]),
+]
+
 GUIDES = [
     {
         "slug": TRACTOR_SLUG,
@@ -141,13 +179,46 @@ GUIDES = [
         "show_phyto_check": False,
         "vat_default_value": 600000,
     },
+    {
+        "slug": INSPECTION_SLUG,
+        "code": "A2",
+        "title": "Used tractor inspection checks before you pay",
+        "seo_title": "Used Tractor Inspection Checks: Hours, Leaks, Hydraulics, PTO and Paperwork",
+        "description": (
+            "Six checks before you pay for a used tractor in South Africa: recorded hours, a cold start, "
+            "hydraulics and the 3-point linkage, PTO and the shuttle, the front axle, and the VIN, NATIS RC1 and finance paperwork."
+        ),
+        "summary": (
+            "A fresh coat of 2K green or red paint and new rear tyres can hide a R120,000 transmission rebuild. "
+            "Take this six-point mechanical and paperwork inspection checklist to the yard before you pay a deposit."
+        ),
+        "category": "Farm machinery",
+        "place": "South Africa",
+        "machine": "Tractor",
+        "finance_equipment": "Tractor",
+        "finance_origin": "Used in SA",
+        "image": "core/img/uk-farm-machinery-auction.webp",
+        "image_alt": "Buyers gathered around used farm machinery at a farm machinery auction",
+        "image_w": 1200,
+        "image_h": 900,
+        "read_time": "8 min read",
+        "published": date(2026, 10, 20),
+        "updated": date(2026, 10, 20),
+        "keywords": (
+            "used tractor inspection checks hours hour meter leaks hydraulics pto 3-point linkage "
+            "cold start blow-by clutch drawbar vin natis rc1 paperwork instalment sale "
+            "massey ferguson 5710 john deere 6110m new holland tt4 loader tlb kingpin"
+        ),
+        "checklist_key": "harvestroute_used_tractor_inspection_checklist_v1",
+        "checklist": INSPECTION_CHECKLIST,
+    },
 ]
 
 GUIDES_BY_SLUG = {g["slug"]: g for g in GUIDES}
 GUIDES_BY_CODE = {g["code"]: g for g in GUIDES}
 
 # Old article codes from the previous single-page site, mapped to new pages.
-LEGACY_ARTICLE_REDIRECTS = {"C2": TRACTOR_SLUG}
+LEGACY_ARTICLE_REDIRECTS = {"C2": TRACTOR_SLUG, "A2": INSPECTION_SLUG}
 
 # Extra search words, so landing-page searches like "TLB" or "finance" land well.
 SEARCH_SYNONYMS = {

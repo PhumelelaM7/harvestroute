@@ -18,7 +18,7 @@
         <a href="{% url 'guides_hub' %}">Guides</a> <span aria-hidden="true">›</span>
         <span aria-current="page">{{ guide.category }}</span>
       </nav>
-      <p class="eyebrow">{{ guide.category }} · UK to South Africa</p>
+      <p class="eyebrow">{{ guide.category }} · {{ guide.place|default:"UK to South Africa" }}</p>
       <h1 id="guide-title">{{ guide.title }}</h1>
       <p class="subline">{{ guide.summary }}</p>
       <p class="byline">By HarvestRoute · Updated <time datetime="{{ guide.updated|date:'Y-m-d' }}">{{ guide.updated|date:"j F Y" }}</time> · {{ guide.read_time }}</p>
