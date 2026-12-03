@@ -1,0 +1,62 @@
+# HarvestRoute
+
+HarvestRoute is a Django site for South African buyers of used farm and plant machinery. It has plain-English buying guides for bringing used tractors, excavators, TLBs and loaders from the UK into South Africa through Durban, a repayment calculator, and an equipment finance enquiry form that can be passed to an independent broker with the visitor's consent.
+
+## Run locally
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+Set `DJANGO_SECRET_KEY` in `.env`. After Django is installed, this prints a key you can paste in:
+
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+`.env` is listed in `.gitignore`.
+
+```bash
+python manage.py migrate
+python manage.py runserver
+```
+
+`migrate` creates the SQLite database at `db.sqlite3`. The development server is at http://127.0.0.1:8000/.
+
+## Tests
+
+```bash
+python manage.py test
+```
+
+Settings require `DJANGO_SECRET_KEY`, so a local `.env` (or the variable in the environment) has to be in place before this command. GitHub Actions runs the same command on Python 3.13. See `.github/workflows/tests.yml`.
+
+## Pages
+
+Paths below are the ones registered in `harvestroute/urls.py` and `core/guides.py`.
+
+- `/` landing page, with guide search and a repayment estimate
+- `/guides/` list of guides
+- `/guides/importing-tractors-uk-to-south-africa/` used tractor import guide
+- `/guides/importing-construction-machinery-uk-to-south-africa/` construction machinery import guide (excavators, TLBs and loaders)
+- `/finance/` repayment calculator and equipment finance enquiry form
+- `/buyers-pack/` Buyer's Pack signup
+- `/credits/` photo credits
+- `/admin/` Django admin. Finance leads and Buyer's Pack signups are registered in `core/admin.py`.
+
+## Environment variables
+
+`harvestroute/settings.py` reads these from the environment, and `python-dotenv` loads a `.env` file in the project root. The names below are the ones in `.env.example`.
+
+- `DJANGO_SECRET_KEY` is required. If it is empty, startup raises `ImproperlyConfigured`.
+- `DJANGO_DEBUG` is `True` in the example file, for local use. If the variable is unset, settings leave debug off.
+- `DJANGO_ALLOWED_HOSTS` in the example is `127.0.0.1,localhost`. That is also the default when the variable is unset.
+- `DJANGO_SITE_URL` is optional. It is the public site address for canonical links, the sitemap and social tags. If unset, settings use `https://harvestroute.pythonanywhere.com`.
+- The example file also shows these production HTTPS settings, commented out: `DJANGO_CSRF_TRUSTED_ORIGINS`, `DJANGO_SECURE_SSL_REDIRECT`, `DJANGO_SECURE_HSTS_SECONDS`, `DJANGO_BEHIND_HTTPS_PROXY`.
+
+## Guides
+
+The guides are drafts until they are reviewed by Xola and a licensed clearing agent. See the note at the top of `core/guides.py`.
