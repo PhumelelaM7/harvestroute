@@ -1,5 +1,9 @@
 # HarvestRoute
 
+Live site: [HarvestRoute](https://harvestroute.pythonanywhere.com/)
+
+Portfolio page: [MostOdd Software Solutions Projects](https://mostodd.pythonanywhere.com/projects/)
+
 HarvestRoute is a Django site for South African buyers of used farm and plant machinery. It has plain-English buying guides for bringing used tractors, excavators, TLBs and loaders from the UK into South Africa through Durban, a used-tractor inspection checklist, a repayment calculator, and an equipment finance enquiry form that can be passed to an independent broker with the visitor's consent.
 
 ## Run locally
@@ -24,7 +28,7 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-`migrate` creates the SQLite database at `db.sqlite3`. The development server is at http://127.0.0.1:8000/.
+`migrate` creates the SQLite database at `db.sqlite3`. The development server is at `http://127.0.0.1:8000/`.
 
 ## Tests
 
